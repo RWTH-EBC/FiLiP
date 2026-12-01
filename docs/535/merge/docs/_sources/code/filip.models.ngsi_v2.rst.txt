@@ -33,6 +33,14 @@ filip.models.ngsi\_v2.iot module
    :undoc-members:
    :show-inheritance:
 
+filip.models.ngsi\_v2.notification\_commands module
+---------------------------------------------------
+
+.. automodule:: filip.models.ngsi_v2.notification_commands
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 filip.models.ngsi\_v2.registrations module
 ------------------------------------------
 

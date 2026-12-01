@@ -1,0 +1,374 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>filip.clients.ngsi_v2.notification_commands &mdash; FiLiP 0.8.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/autodoc_pydantic.css" />
+
+  
+      <script src="../../../../_static/jquery.js"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+      <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+      <script src="../../../../_static/doctools.js"></script>
+      <script src="../../../../_static/sphinx_highlight.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../contents.html" class="icon icon-home">
+            FiLiP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../index.html">FiLiP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api/index.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../tutorials.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing.html">Contribute as a user</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing.html#contribute-as-a-developer">Contribute as a developer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../about/index.html">About FiLiP</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../contents.html">FiLiP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">filip.clients.ngsi_v2.notification_commands</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for filip.clients.ngsi_v2.notification_commands</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Notification-based MQTT command wrapper."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">filip.clients.ngsi_v2.cb</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBrokerClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">filip.models.ngsi_v2.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextAttribute</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">filip.models.ngsi_v2.notification_commands</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationCommandConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">filip.models.ngsi_v2.subscriptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Notification</span><span class="p">,</span> <span class="n">Subscription</span>
+
+
+<div class="viewcode-block" id="NotificationCommandWrapper"><a class="viewcode-back" href="../../../../code/filip.clients.ngsi_v2.html#filip.clients.ngsi_v2.notification_commands.NotificationCommandWrapper">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">NotificationCommandWrapper</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Register MQTT command subscriptions and trigger them using NGSIv2.</span>
+
+<span class="sd">    Entity and its command attribute must already exist in Orion. The wrapper</span>
+<span class="sd">    does not create, provision, or modify IoT-Agent devices.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cb_client</span><span class="p">:</span> <span class="n">ContextBrokerClient</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cb_client</span> <span class="o">=</span> <span class="n">cb_client</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">NotificationCommandConfig</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+
+<div class="viewcode-block" id="NotificationCommandWrapper.build_subscription"><a class="viewcode-back" href="../../../../code/filip.clients.ngsi_v2.html#filip.clients.ngsi_v2.notification_commands.NotificationCommandWrapper.build_subscription">[docs]</a>    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_subscription</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">NotificationCommandConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Subscription</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a validated FiLiP Subscription without network calls."""</span>
+        <span class="n">mqtt_options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"url"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">endpoint</span><span class="p">,</span>
+            <span class="s2">"topic"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">resolved_topic</span><span class="p">(),</span>
+            <span class="s2">"qos"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">qos</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mqtt_user</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">mqtt_options</span><span class="p">[</span><span class="s2">"user"</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">mqtt_user</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">mqtt_password</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">mqtt_options</span><span class="p">[</span><span class="s2">"passwd"</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">mqtt_password</span>
+
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">payload_mode</span> <span class="o">==</span> <span class="s2">"ngsi"</span><span class="p">:</span>
+            <span class="n">notification</span> <span class="o">=</span> <span class="n">Notification</span><span class="p">(</span>
+                <span class="n">mqtt</span><span class="o">=</span><span class="n">mqtt_options</span><span class="p">,</span>
+                <span class="n">attrs</span><span class="o">=</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">attribute</span><span class="p">],</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">payload_mode</span> <span class="o">==</span> <span class="s2">"legacy_json"</span><span class="p">:</span>
+                <span class="n">mqtt_options</span><span class="p">[</span><span class="s2">"json"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"$</span><span class="se">{{</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">attribute</span><span class="si">}</span><span class="se">}}</span><span class="s2">"</span><span class="p">}</span>
+            <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">payload_mode</span> <span class="o">==</span> <span class="s2">"value"</span><span class="p">:</span>
+                <span class="n">mqtt_options</span><span class="p">[</span><span class="s2">"payload"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"$</span><span class="se">{{</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">attribute</span><span class="si">}</span><span class="se">}}</span><span class="s2">"</span>
+            <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">payload_mode</span> <span class="o">==</span> <span class="s2">"custom_text"</span><span class="p">:</span>
+                <span class="n">mqtt_options</span><span class="p">[</span><span class="s2">"payload"</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">payload_template</span>
+            <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">payload_mode</span> <span class="o">==</span> <span class="s2">"custom_json"</span><span class="p">:</span>
+                <span class="n">mqtt_options</span><span class="p">[</span><span class="s2">"json"</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">json_template</span>
+
+            <span class="n">notification</span> <span class="o">=</span> <span class="n">Notification</span><span class="p">(</span>
+                <span class="n">mqttCustom</span><span class="o">=</span><span class="n">mqtt_options</span><span class="p">,</span>
+                <span class="n">attrs</span><span class="o">=</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">attribute</span><span class="p">],</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Subscription</span><span class="p">(</span>
+            <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"FiLiP notification command </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"for entity </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">),</span>
+            <span class="n">subject</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"entities"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="p">{</span>
+                        <span class="s2">"id"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">entity_id</span><span class="p">,</span>
+                        <span class="s2">"type"</span><span class="p">:</span> <span class="n">config</span><span class="o">.</span><span class="n">entity_type</span><span class="p">,</span>
+                    <span class="p">}</span>
+                <span class="p">],</span>
+                <span class="s2">"condition"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"attrs"</span><span class="p">:</span> <span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">attribute</span><span class="p">]},</span>
+            <span class="p">},</span>
+            <span class="n">notification</span><span class="o">=</span><span class="n">notification</span><span class="p">,</span>
+            <span class="n">throttling</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">throttling</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+<div class="viewcode-block" id="NotificationCommandWrapper.register"><a class="viewcode-back" href="../../../../code/filip.clients.ngsi_v2.html#filip.clients.ngsi_v2.notification_commands.NotificationCommandWrapper.register">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">NotificationCommandConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Register with Orion; return subscription ID.</span>
+
+<span class="sd">        FiLiP can return the ID of an existing identical subscription. Calling</span>
+<span class="sd">        this method does not necessarily mean this wrapper owns that remote ID.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Command </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is already registered"</span><span class="p">)</span>
+
+        <span class="n">subscription</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">build_subscription</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="n">subscription_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cb_client</span><span class="o">.</span><span class="n">post_subscription</span><span class="p">(</span><span class="n">subscription</span><span class="p">)</span>
+        <span class="c1"># Only store registration after a successful network operation.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">subscription_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">subscription_id</span></div>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_subscription_mismatch</span><span class="p">(</span>
+        <span class="n">existing</span><span class="p">:</span> <span class="n">Subscription</span><span class="p">,</span>
+        <span class="n">expected</span><span class="p">:</span> <span class="n">Subscription</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return why an Orion subscription is incompatible, or None.</span>
+
+<span class="sd">        Only command-relevant properties are compared; descriptions and</span>
+<span class="sd">        server-owned delivery statistics are intentionally ignored. MQTT</span>
+<span class="sd">        passwords cannot be verified because Orion masks them in GET results.</span>
+<span class="sd">        """</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">existing</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="n">existing</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">status</span> <span class="o">!=</span> <span class="s2">"active"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"subscription is not active (status=</span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">)"</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">existing</span><span class="o">.</span><span class="n">subject</span><span class="o">.</span><span class="n">entities</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"entity selection differs"</span>
+
+        <span class="n">actual_entity</span> <span class="o">=</span> <span class="n">existing</span><span class="o">.</span><span class="n">subject</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">expected_entity</span> <span class="o">=</span> <span class="n">expected</span><span class="o">.</span><span class="n">subject</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">actual_entity</span><span class="o">.</span><span class="n">id</span> <span class="o">!=</span> <span class="n">expected_entity</span><span class="o">.</span><span class="n">id</span>
+            <span class="ow">or</span> <span class="n">actual_entity</span><span class="o">.</span><span class="n">type</span> <span class="o">!=</span> <span class="n">expected_entity</span><span class="o">.</span><span class="n">type</span>
+            <span class="ow">or</span> <span class="n">actual_entity</span><span class="o">.</span><span class="n">idPattern</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="n">actual_entity</span><span class="o">.</span><span class="n">typePattern</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"entity ID or type differs"</span>
+
+        <span class="n">condition</span> <span class="o">=</span> <span class="n">existing</span><span class="o">.</span><span class="n">subject</span><span class="o">.</span><span class="n">condition</span>
+        <span class="k">if</span> <span class="n">condition</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">condition</span><span class="o">.</span><span class="n">attrs</span> <span class="o">!=</span> <span class="n">expected</span><span class="o">.</span><span class="n">subject</span><span class="o">.</span><span class="n">condition</span><span class="o">.</span><span class="n">attrs</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"trigger attributes differ"</span>
+
+        <span class="c1"># Extra filters can suppress a command notification even when the</span>
+        <span class="c1"># attribute matches, so do not silently attach to such subscriptions.</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">alterationTypes</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"subscription has extra alteration type restrictions"</span>
+        <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">expression</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">expr</span> <span class="o">=</span> <span class="n">condition</span><span class="o">.</span><span class="n">expression</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">has_filter</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">has_filter</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span>
+                    <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">exclude_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">has_filter</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">"subscription has extra query/geo filters"</span>
+
+        <span class="k">if</span> <span class="n">existing</span><span class="o">.</span><span class="n">notification</span><span class="o">.</span><span class="n">attrs</span> <span class="o">!=</span> <span class="n">expected</span><span class="o">.</span><span class="n">notification</span><span class="o">.</span><span class="n">attrs</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"notification attributes differ"</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">existing</span><span class="o">.</span><span class="n">throttling</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">expected</span><span class="o">.</span><span class="n">throttling</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"throttling differs"</span>
+
+        <span class="n">mode</span> <span class="o">=</span> <span class="s2">"mqtt"</span> <span class="k">if</span> <span class="n">expected</span><span class="o">.</span><span class="n">notification</span><span class="o">.</span><span class="n">mqtt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"mqttCustom"</span>
+        <span class="n">actual_mqtt</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">existing</span><span class="o">.</span><span class="n">notification</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+        <span class="n">expected_mqtt</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">expected</span><span class="o">.</span><span class="n">notification</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+        <span class="n">other_mode</span> <span class="o">=</span> <span class="s2">"mqttCustom"</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"mqtt"</span> <span class="k">else</span> <span class="s2">"mqtt"</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">actual_mqtt</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">existing</span><span class="o">.</span><span class="n">notification</span><span class="p">,</span> <span class="n">other_mode</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"MQTT notification mode differs"</span>
+
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">actual_mqtt</span><span class="o">.</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">str</span><span class="p">(</span><span class="n">expected_mqtt</span><span class="o">.</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"MQTT endpoint differs"</span>
+        <span class="k">if</span> <span class="n">actual_mqtt</span><span class="o">.</span><span class="n">topic</span> <span class="o">!=</span> <span class="n">expected_mqtt</span><span class="o">.</span><span class="n">topic</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"MQTT topic differs"</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">actual_mqtt</span><span class="o">.</span><span class="n">qos</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">expected_mqtt</span><span class="o">.</span><span class="n">qos</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"MQTT QoS differs"</span>
+        <span class="k">if</span> <span class="n">actual_mqtt</span><span class="o">.</span><span class="n">user</span> <span class="o">!=</span> <span class="n">expected_mqtt</span><span class="o">.</span><span class="n">user</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"MQTT username differs"</span>
+
+        <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"mqttCustom"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">actual_mqtt</span><span class="o">.</span><span class="n">payload</span> <span class="o">!=</span> <span class="n">expected_mqtt</span><span class="o">.</span><span class="n">payload</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">"MQTT payload template differs"</span>
+            <span class="k">if</span> <span class="n">actual_mqtt</span><span class="o">.</span><span class="n">json</span> <span class="o">!=</span> <span class="n">expected_mqtt</span><span class="o">.</span><span class="n">json</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">"MQTT JSON template differs"</span>
+            <span class="k">if</span> <span class="n">actual_mqtt</span><span class="o">.</span><span class="n">ngsi</span> <span class="o">!=</span> <span class="n">expected_mqtt</span><span class="o">.</span><span class="n">ngsi</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">"MQTT NGSI template differs"</span>
+
+        <span class="k">return</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="NotificationCommandWrapper.attach"><a class="viewcode-back" href="../../../../code/filip.clients.ngsi_v2.html#filip.clients.ngsi_v2.notification_commands.NotificationCommandWrapper.attach">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">attach</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="n">NotificationCommandConfig</span><span class="p">,</span>
+        <span class="n">subscription_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reuse a remote Orion subscription without registering a new one.</span>
+
+<span class="sd">        If ``subscription_id`` is supplied, read and validate that subscription.</span>
+<span class="sd">        Otherwise, find an *exactly matching* command subscription using</span>
+<span class="sd">        ``get_subscription_list()``. Ambiguous or absent matches fail closed.</span>
+<span class="sd">        After attaching, ``send()`` works just as it does after ``register()``.</span>
+
+<span class="sd">        Matching does not validate MQTT passwords, which Orion masks on GET.</span>
+<span class="sd">        Always use the ContextBrokerClient configured for the correct tenant.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Command </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is already registered"</span><span class="p">)</span>
+
+        <span class="n">expected</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">build_subscription</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">subscription_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">subscription_id</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"subscription_id cannot be empty"</span><span class="p">)</span>
+            <span class="n">existing</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cb_client</span><span class="o">.</span><span class="n">get_subscription</span><span class="p">(</span><span class="n">subscription_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">existing</span><span class="o">.</span><span class="n">id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">existing</span><span class="o">.</span><span class="n">id</span> <span class="o">!=</span> <span class="n">subscription_id</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Orion returned a different subscription ID"</span><span class="p">)</span>
+            <span class="n">reason</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subscription_mismatch</span><span class="p">(</span><span class="n">existing</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Cannot attach command </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> to "</span>
+                    <span class="sa">f</span><span class="s2">"subscription </span><span class="si">{</span><span class="n">subscription_id</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+            <span class="n">attached_id</span> <span class="o">=</span> <span class="n">subscription_id</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">sub</span>
+                <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cb_client</span><span class="o">.</span><span class="n">get_subscription_list</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">sub</span><span class="o">.</span><span class="n">id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subscription_mismatch</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">LookupError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"No matching Orion subscription found for </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Found </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span><span class="si">}</span><span class="s2"> matching subscriptions for "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; specify subscription_id explicitly"</span>
+                <span class="p">)</span>
+            <span class="n">attached_id</span> <span class="o">=</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">id</span>
+
+        <span class="c1"># No POST/PATCH/DELETE: attach only restores the local mapping.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">attached_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">attached_id</span></div>
+
+<div class="viewcode-block" id="NotificationCommandWrapper.send"><a class="viewcode-back" href="../../../../code/filip.clients.ngsi_v2.html#filip.clients.ngsi_v2.notification_commands.NotificationCommandWrapper.send">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Update an existing NGSIv2 attribute to trigger a command.</span>
+
+<span class="sd">        Successful return means the Context Broker accepted the update,</span>
+<span class="sd">        NOT that the device has received or executed the command.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Command </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not registered"</span><span class="p">)</span>
+        <span class="n">config</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cb_client</span><span class="o">.</span><span class="n">update_existing_entity_attributes</span><span class="p">(</span>
+            <span class="n">entity_id</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">entity_id</span><span class="p">,</span>
+            <span class="n">entity_type</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">entity_type</span><span class="p">,</span>
+            <span class="n">attrs</span><span class="o">=</span><span class="p">{</span>
+                <span class="n">config</span><span class="o">.</span><span class="n">attribute</span><span class="p">:</span> <span class="n">ContextAttribute</span><span class="p">(</span>
+                    <span class="nb">type</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">attribute_type</span><span class="p">,</span>
+                    <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">},</span>
+            <span class="n">forcedUpdate</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">forced_update</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+<div class="viewcode-block" id="NotificationCommandWrapper.unregister"><a class="viewcode-back" href="../../../../code/filip.clients.ngsi_v2.html#filip.clients.ngsi_v2.notification_commands.NotificationCommandWrapper.unregister">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">unregister</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">delete_remote</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Forget locally, optionally delete the remote Orion subscription.</span>
+
+<span class="sd">        Remote deletion is opt-in because FiLiP may have returned an existing</span>
+<span class="sd">        subscription created or shared by another application.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Command </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not registered"</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">subscription_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">delete_remote</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cb_client</span><span class="o">.</span><span class="n">delete_subscription</span><span class="p">(</span><span class="n">subscription_id</span><span class="p">)</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="NotificationCommandWrapper.get_subscription_id"><a class="viewcode-back" href="../../../../code/filip.clients.ngsi_v2.html#filip.clients.ngsi_v2.notification_commands.NotificationCommandWrapper.get_subscription_id">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_subscription_id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the subscription ID registered for this command."""</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Command </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not registered"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span></div></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021-2026, RWTH Aachen University, E.ON Energy Research Center, Institute for Energy Efficient Buildings and Indoor Climate.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
