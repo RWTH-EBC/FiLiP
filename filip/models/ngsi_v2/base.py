@@ -45,6 +45,14 @@ from filip.utils.validators import (
 class Http(BaseModel):
     """
     Model for notification and registrations sent or retrieved via HTTP
+
+    Note:
+        In contrast to the other notification models (``HttpCustom``,
+        ``Mqtt``, ``MqttCustom``, ``Kafka``, ``KafkaCustom``), which live in
+        ``filip.models.ngsi_v2.subscriptions``, this model is located here
+        because it is shared by subscriptions and registrations
+        (``filip.models.ngsi_v2.registrations.Provider``). For convenience,
+        it can also be imported from ``filip.models.ngsi_v2.subscriptions``.
     """
 
     url: AnyHttpUrl = Field(

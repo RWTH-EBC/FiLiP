@@ -8,6 +8,7 @@ import unittest
 from pydantic import ValidationError
 from filip.clients.ngsi_v2 import ContextBrokerClient
 from filip.models.ngsi_v2.subscriptions import (
+    CustomNotificationBase,
     Http,
     HttpCustom,
     Mqtt,
@@ -125,6 +126,75 @@ class TestSubscriptions(unittest.TestCase):
         notification.covered = True
         with self.assertRaises(ValueError):
             notification.attrs = []
+
+    def test_custom_notification_payload_exclusivity(self):
+        """
+        Test that all custom notification models share the same base class
+        and validation, i.e. only one of ``payload``, ``json`` and ``ngsi``
+        may be set at the same time.
+        """
+        custom_models = {
+            HttpCustom: {"url": self.http_url},
+            MqttCustom: {"url": self.mqtt_url, "topic": self.mqtt_topic},
+            KafkaCustom: {"url": self.kafka_url, "topic": self.kafka_topic},
+        }
+        payload_options = {
+            "payload": "temperature=${temperature}",
+            "json": {"temperature": "${temperature}"},
+            "ngsi": NgsiPayload(id="${id}", type="Room"),
+        }
+        # All subclasses (also future ones) must default to ``None`` for the
+        # custom body. Especially ``json`` must not resolve to the deprecated
+        # ``BaseModel.json()`` method (happens with pydantic < 2.12 if the
+        # field is not re-declared in the subclass).
+        for model in CustomNotificationBase.__subclasses__():
+            for field in ("payload", "json", "ngsi"):
+                with self.subTest(model=model.__name__, field=field):
+                    self.assertIsNone(model.model_fields[field].default)
+
+        for model, required in custom_models.items():
+            with self.subTest(model=model.__name__):
+                self.assertTrue(issubclass(model, CustomNotificationBase))
+
+                # no custom body at all is valid
+                notification = model(**required)
+                self.assertIsNone(notification.payload)
+                self.assertIsNone(notification.json)
+                self.assertIsNone(notification.ngsi)
+
+                # exactly one custom body is valid
+                for key, value in payload_options.items():
+                    notification = model(**required, **{key: value})
+                    self.assertIsNotNone(getattr(notification, key))
+                    # also valid when parsed from a (serialized) dict
+                    model.model_validate(notification.model_dump(exclude_none=True))
+
+                # any combination of two or more is invalid
+                combinations = [
+                    ("payload", "json"),
+                    ("payload", "ngsi"),
+                    ("json", "ngsi"),
+                    ("payload", "json", "ngsi"),
+                ]
+                for keys in combinations:
+                    with self.assertRaises(ValidationError) as cm:
+                        model(**required, **{k: payload_options[k] for k in keys})
+                    self.assertIn(model.__name__, str(cm.exception))
+                    for key in keys:
+                        self.assertIn(key, str(cm.exception))
+
+                # also in the context of a notification
+                field_name = model.__name__[0].lower() + model.__name__[1:]
+                with self.assertRaises(ValidationError):
+                    Notification.model_validate(
+                        {
+                            field_name: {
+                                **required,
+                                "payload": payload_options["payload"],
+                                "json": payload_options["json"],
+                            }
+                        }
+                    )
 
     def test_kafka_notification_models(self):
         """

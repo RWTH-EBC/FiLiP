@@ -1,5 +1,6 @@
 
 ### Unreleased
+- update: harmonize payload validation of ``HttpCustom``, ``MqttCustom`` and ``KafkaCustom`` in common base class ``CustomNotificationBase`` ([#518](https://github.com/RWTH-EBC/FiLiP/issues/518))
 - fix: validate attribute type with fiware std regex ([#528](https://github.com/RWTH-EBC/FiLiP/pull/528))
 - add: recursive handling for 413 error in batch operations ([#529](https://github.com/RWTH-EBC/FiLiP/pull/529))
 - update: datamodel-code-generator dependency ([#526](https://github.com/RWTH-EBC/FiLiP/pull/526))

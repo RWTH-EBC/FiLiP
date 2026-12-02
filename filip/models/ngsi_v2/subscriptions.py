@@ -118,7 +118,62 @@ class HttpMethods(str, Enum):
     PATCH = "PATCH", "Patch Method"
 
 
-class HttpCustom(Http):
+class CustomNotificationBase(BaseModel):
+    """
+    Common base for the custom notification models (``HttpCustom``,
+    ``MqttCustom`` and ``KafkaCustom``).
+
+    It provides the fields for customizing the notification body, i.e.
+    ``payload``, ``json`` and ``ngsi``, and makes sure that at most one of
+    them is used at the same time, as required by the context broker.
+
+    Note:
+        Subclasses must re-declare the ``json`` field. The name shadows the
+        deprecated ``BaseModel.json()`` method and pydantic < 2.12 would
+        otherwise use that method as default value of the inherited field.
+    https://fiware-orion.readthedocs.io/en/master/orion-api.html#custom-notifications
+    """
+
+    payload: Optional[str] = Field(
+        default=None,
+        description="the payload to be used in notifications. If omitted, the "
+        'default payload (see "Notification Messages" sections) '
+        "is used.",
+    )
+    json: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="get a json as notification. If omitted, the default"
+        'payload (see "Notification Messages" sections) is used.',
+    )
+    ngsi: Optional[NgsiPayload] = Field(
+        default=None,
+        description="get an NGSI-v2 normalized entity as notification.If omitted, "
+        'the default payload (see "Notification Messages" sections) is used.',
+    )
+
+    @model_validator(mode="after")
+    def validate_notification_payloads(self):
+        """
+        Check that at most one of ``payload``, ``json`` and ``ngsi`` is set.
+
+        Returns:
+            validated model
+        """
+        filled_fields = [
+            k
+            for k, v in self.model_dump().items()
+            if ((v is not None) and (k in ["payload", "ngsi", "json"]))
+        ]
+        if len(filled_fields) > 1:
+            raise ValueError(
+                "Only one of payload, json or ngsi fields accepted at the "
+                f"same time in {type(self).__name__}, but got: "
+                f"{', '.join(filled_fields)}."
+            )
+        return self
+
+
+class HttpCustom(Http, CustomNotificationBase):
     """
     Model for custom notification patterns sent via HTTP
     """
@@ -140,21 +195,15 @@ class HttpCustom(Http):
         "On specifying an invalid HTTP method, a 400 Bad Request "
         "error is returned.",
     )
-    payload: Optional[str] = Field(
-        default=None,
-        description="the payload to be used in notifications. If omitted, the "
-        'default payload (see "Notification Messages" sections) '
-        "is used.",
-    )
+    # ``json`` must be re-declared in every subclass of
+    # ``CustomNotificationBase``. Otherwise, pydantic < 2.12 resolves the
+    # inherited default to the deprecated ``BaseModel.json()`` method
+    # instead of ``None``.
+    # Additionally, ``HttpCustom`` keeps its previous, more restrictive type.
     json: Optional[Dict[str, Union[str, Json]]] = Field(
         default=None,
         description="get a json as notification. If omitted, the default"
         'payload (see "Notification Messages" sections) is used.',
-    )
-    ngsi: Optional[NgsiPayload] = Field(
-        default=None,
-        description="get an NGSI-v2 normalized entity as notification.If omitted, "
-        'the default payload (see "Notification Messages" sections) is used.',
     )
     timeout: Optional[int] = Field(
         default=None,
@@ -164,19 +213,6 @@ class HttpCustom(Http):
         "passed as -httpTimeout CLI parameter is used. See section in the "
         "'Command line options' for more details.",
     )
-
-    @model_validator(mode="after")
-    def validate_notification_payloads(self):
-        fields = [self.payload, self.json, self.ngsi]
-        filled_fields = [field for field in fields if field is not None]
-
-        if len(filled_fields) > 1:
-            raise ValueError(
-                "Only one of payload, json or ngsi fields accepted at the "
-                "same time in httpCustom."
-            )
-
-        return self
 
 
 class Mqtt(BaseModel):
@@ -239,42 +275,21 @@ class Mqtt(BaseModel):
         return validate_mqtt_url(url=value)
 
 
-class MqttCustom(Mqtt):
+class MqttCustom(Mqtt, CustomNotificationBase):
     """
     Model for custom notification patterns sent via MQTT
     https://fiware-orion.readthedocs.io/en/3.8.0/user/mqtt_notifications/index.html
     """
 
-    payload: Optional[str] = Field(
-        default=None,
-        description="the payload to be used in notifications. If omitted, the "
-        'default payload (see "Notification Messages" sections) '
-        "is used.",
-    )
+    # ``json`` must be re-declared in every subclass of
+    # ``CustomNotificationBase``. Otherwise, pydantic < 2.12 resolves the
+    # inherited default to the deprecated ``BaseModel.json()`` method
+    # instead of ``None``.
     json: Optional[Dict[str, Any]] = Field(
         default=None,
         description="get a json as notification. If omitted, the default"
         'payload (see "Notification Messages" sections) is used.',
     )
-    ngsi: Optional[NgsiPayload] = Field(
-        default=None,
-        description="get an NGSI-v2 normalized entity as notification.If omitted, "
-        'the default payload (see "Notification Messages" sections) is used.',
-    )
-
-    @model_validator(mode="after")
-    def validate_payload_type(self):
-        assert (
-            len(
-                [
-                    v
-                    for k, v in self.model_dump().items()
-                    if ((v is not None) and (k in ["payload", "ngsi", "json"]))
-                ]
-            )
-            <= 1
-        )
-        return self
 
 
 class Kafka(BaseModel):
@@ -357,7 +372,7 @@ class Kafka(BaseModel):
         return self
 
 
-class KafkaCustom(Kafka):
+class KafkaCustom(Kafka, CustomNotificationBase):
     """
     Model for custom notification patterns sent via Kafka
     https://fiware-orion.readthedocs.io/en/master/user/kafka_notifications.html
@@ -386,35 +401,15 @@ class KafkaCustom(Kafka):
         "attempts to overwrite Fiware-Correlator and Ngsiv2-AttrsFormat are "
         "ignored by the context broker.",
     )
-    payload: Optional[str] = Field(
-        default=None,
-        description="the payload to be used in notifications. If omitted, the "
-        'default payload (see "Notification Messages" sections) '
-        "is used.",
-    )
+    # ``json`` must be re-declared in every subclass of
+    # ``CustomNotificationBase``. Otherwise, pydantic < 2.12 resolves the
+    # inherited default to the deprecated ``BaseModel.json()`` method
+    # instead of ``None``.
     json: Optional[Dict[str, Any]] = Field(
         default=None,
         description="get a json as notification. If omitted, the default"
         'payload (see "Notification Messages" sections) is used.',
     )
-    ngsi: Optional[NgsiPayload] = Field(
-        default=None,
-        description="get an NGSI-v2 normalized entity as notification.If omitted, "
-        'the default payload (see "Notification Messages" sections) is used.',
-    )
-
-    @model_validator(mode="after")
-    def validate_notification_payloads(self):
-        fields = [self.payload, self.json, self.ngsi]
-        filled_fields = [field for field in fields if field is not None]
-
-        if len(filled_fields) > 1:
-            raise ValueError(
-                "Only one of payload, json or ngsi fields accepted at the "
-                "same time in kafkaCustom."
-            )
-
-        return self
 
 
 class Notification(BaseModel):
