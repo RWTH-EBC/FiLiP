@@ -1060,10 +1060,9 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
                 temporary_session.close()
                 self.session = original_session
 
-    # MANAGEMENT API
     def get_version(self) -> Dict:
         """
-        Gets version of IoT Agent
+        Gets version of Orion-LD context broker
         Returns:
             Dictionary with response
         """
@@ -1081,7 +1080,6 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         json_schema_extra={"example": "Room"},
         max_length=256,
         min_length=1,
-        # pattern=FiwareRegex.standard.value,  # Make it FIWARE-Safe
         frozen=True,
     ) (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
@@ -1109,7 +1107,7 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         description="Id of an entity in an NGSI context broker. Allowed "
         "characters are the ones in the plain ASCII set, except "
         "the following ones: control characters, "
-        "whitespace, &, ?, / and #.", (duplicate-code)
+        "whitespace, &, ?, / and #." (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.models.ngsi_v2.base:[312:324]
 ==filip.models.ngsi_v2.iot:[143:157]
@@ -1124,9 +1122,7 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         max_length=256,
         min_length=1,
     )
-    valid_type = field_validator("type")(validate_fiware_datatype_standard)
-
- (duplicate-code)
+    valid_type = field_validator("type")(validate_fiware_datatype_standard) (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.models.ngsi_v2.base:[312:323]
 ==filip.models.ngsi_v2.subscriptions:[53:64]
@@ -1177,15 +1173,12 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         "ones: control characters, whitespace, &, ?, / and #.",
         max_length=256,
         min_length=1,
-        # pattern=FiwareRegex.string_protect.value,
         # Make it FIWARE-Safe
     ) (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.semantics.ontology_parser.vocabulary_builder:[14:25]
 ==filip.semantics.vocabulary.vocabulary:[93:106]
 class IdType(str, Enum):
-    """Type of object that is referenced by an id/iri"""
-
     class_ = "Class"
     object_property = "Object Property"
     data_property = "Data Property"
@@ -1331,9 +1324,7 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         "By default, the entities are represented in normalized "
         "mode. However, using the attrsFormat modifier, a "
         "simplified representation mode can be requested."
-    )
-
- (duplicate-code)
+    ) (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.semantics.semantics_models:[141:153]
 ==filip.semantics.vocabulary.entities:[674:703]
@@ -1348,6 +1339,23 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 
         return True
 
+    def is_logically_equivalent_to(
+        self,
+        datatype: "Datatype",
+        vocabulary: "Vocabulary",
+        old_vocabulary: "Vocabulary",
+    ) -> bool:
+        """Test if this datatype is logically equivalent to the given datatype
+
+        Args:
+            datatype (Datatype): Datatype to compare against
+            vocabulary (Vocabulary): Not used, but needed to keep signature the
+                same as other entities
+            old_vocabulary (Vocabulary): Not used, but needed to keep signature
+                the same as other entities
+        Returns:
+            bool
+        """
  (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.clients.ngsi_ld.cb:[752:758]
@@ -1439,16 +1447,17 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         "ones: control characters, whitespace, &, ?, / and #.",
         max_length=256,
         min_length=1,
+        # Make it FIWARE-Safe
     ) (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.models.ngsi_ld.context:[8:14]
 ==filip.models.ngsi_v2.base:[478:484]
-                        Point,
-                        MultiPoint,
-                        LineString,
-                        MultiLineString,
-                        Polygon,
-                        MultiPolygon, (duplicate-code)
+    Point,
+    MultiPoint,
+    LineString,
+    MultiLineString,
+    Polygon,
+    MultiPolygon, (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.models.ngsi_v2.base:[378:387]
 ==filip.models.ngsi_v2.iot:[165:171]
@@ -1469,9 +1478,7 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         max_length=256,
         min_length=1,
     )
-    valid_type = field_validator("type")(validate_fiware_datatype_standard)
-
- (duplicate-code)
+    valid_type = field_validator("type")(validate_fiware_datatype_standard) (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.models.ngsi_v2.registrations:[131:137]
 ==filip.models.ngsi_v2.subscriptions:[706:712]
@@ -1541,8 +1548,10 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
         url = urljoin(self.base_url, f"{self._url_version}/entities/{entity_id}")
         headers = self.headers.copy()
         params = {}
+
         if entity_type:
-            params.update({"type": entity_type}) (duplicate-code)
+            params.update({"type": entity_type})
+ (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.clients.ngsi_ld.cb:[572:577]
 ==filip.clients.ngsi_v2.cb:[2012:2017]
@@ -1612,7 +1621,9 @@ filip/clients/ngsi_ld/cb.py:1:0: R0801: Similar lines in 2 files
 ==filip.clients.mqtt.encoder.ulralight:[29:38]
         return apikey, device_id, payload
 
-    def encode_msg(self, device_id, payload: Any, msg_type: IoTAMQTTMessageType) -> str:
+    def encode_msg(
+        self, device_id: str, payload: Any, msg_type: IoTAMQTTMessageType
+    ) -> str:
         if msg_type == IoTAMQTTMessageType.SINGLE:
             return payload
         elif msg_type == IoTAMQTTMessageType.MULTI:
@@ -1634,15 +1645,16 @@ from filip.semantics.vocabulary import (
     IdType,
     Vocabulary, (duplicate-code)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.models.base -> filip.utils.validators) (cyclic-import)
-filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.cb) (cyclic-import)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip -> filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.quantumleap) (cyclic-import)
+filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.client) (cyclic-import)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.semantics.vocabulary -> filip.semantics.vocabulary.vocabulary) (cyclic-import)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.semantics.ontology_parser.post_processer -> filip.semantics.vocabulary_configurator) (cyclic-import)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.semantics.vocabulary -> filip.semantics.vocabulary.relation -> filip.semantics.vocabulary.vocabulary) (cyclic-import)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.iota -> filip.utils.filter) (cyclic-import)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.mqtt.encoder -> filip.clients.mqtt.encoder.ulralight) (cyclic-import)
 filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.mqtt.encoder -> filip.clients.mqtt.encoder.json) (cyclic-import)
-filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.client) (cyclic-import)
+filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.iota) (cyclic-import)
+filip/clients/ngsi_ld/cb.py:1:0: R0401: Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.cb) (cyclic-import)
 
 -----------------------------------
 Your code has been rated at 7.67/10
