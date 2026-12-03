@@ -10920,7 +10920,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[403:415]\n==filip.models.ngsi_v2.context:[167:178]\n        ...,\n        title=\"Entity Type\",\n        description=\"Id of an entity in an NGSI context broker. \"\n        \"Allowed characters are the ones in the plain ASCII set, \"\n        \"except the following ones: control characters, \"\n        \"whitespace, &, ?, / and #.\",\n        json_schema_extra={\"example\": \"Room\"},\n        max_length=256,\n        min_length=1,\n        # pattern=FiwareRegex.standard.value,  # Make it FIWARE-Safe\n        frozen=True,\n    )",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[403:415]\n==filip.models.ngsi_v2.context:[167:178]\n        ...,\n        title=\"Entity Type\",\n        description=\"Id of an entity in an NGSI context broker. \"\n        \"Allowed characters are the ones in the plain ASCII set, \"\n        \"except the following ones: control characters, \"\n        \"whitespace, &, ?, / and #.\",\n        json_schema_extra={\"example\": \"Room\"},\n        max_length=256,\n        min_length=1,\n        frozen=True,\n    )",
             "message-id": "R0801"
         },
         {
@@ -10953,7 +10953,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_v2.base:[304:316]\n==filip.models.ngsi_v2.iot:[143:157]\n    type: Union[DataType, str] = Field(\n        default=DataType.TEXT,\n        description=\"The attribute type represents the NGSI value type of the \"\n        \"attribute value. Note that FIWARE NGSI has its own type \"\n        \"system for attribute values, so NGSI value types are not \"\n        \"the same as JSON types. Allowed characters \"\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n    )\n    valid_type = field_validator(\"type\")(validate_fiware_datatype_standard)",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_v2.base:[304:316]\n==filip.models.ngsi_v2.iot:[143:157]\n    type: Union[DataType, str] = Field(\n        default=DataType.TEXT,\n        description=\"The attribute type represents the NGSI value type of the \"\n        \"attribute value. Note that FIWARE NGSI has its own type \"\n        \"system for attribute values, so NGSI value types are not \"\n        \"the same as JSON types. Allowed characters \"\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n    )\n    valid_type = field_validator(\"type\")(validate_fiware_datatype_standard)\n\n",
             "message-id": "R0801"
         },
         {
@@ -10997,7 +10997,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[357:369]\n==filip.models.ngsi_v2.base:[365:376]\n    name: str = Field(\n        title=\"Attribute name\",\n        description=\"The attribute name describes what kind of property the \"\n        \"attribute value represents of the entity, for example \"\n        \"current_speed. Allowed characters \"\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n        # Make it FIWARE-Safe\n    )",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[357:369]\n==filip.models.ngsi_v2.base:[365:376]\n    name: str = Field(\n        title=\"Attribute name\",\n        description=\"The attribute name describes what kind of property the \"\n        \"attribute value represents of the entity, for example \"\n        \"current_speed. Allowed characters \"\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n        # pattern=FiwareRegex.string_protect.value,\n        # Make it FIWARE-Safe\n    )",
             "message-id": "R0801"
         },
         {
@@ -11151,7 +11151,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[880:887]\n==filip.models.ngsi_v2.subscriptions:[103:112]\n        description=\"is an array with the notification data itself which \"\n        \"includes the entity and all concerned attributes. Each \"\n        \"element in the array corresponds to a different entity. \"\n        \"By default, the entities are represented in normalized \"\n        \"mode. However, using the attrsFormat modifier, a \"\n        \"simplified representation mode can be requested.\"\n    )",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[880:887]\n==filip.models.ngsi_v2.subscriptions:[103:112]\n        description=\"is an array with the notification data itself which \"\n        \"includes the entity and all concerned attributes. Each \"\n        \"element in the array corresponds to a different entity. \"\n        \"By default, the entities are represented in normalized \"\n        \"mode. However, using the attrsFormat modifier, a \"\n        \"simplified representation mode can be requested.\"\n    )\n\n",
             "message-id": "R0801"
         },
         {
@@ -11206,7 +11206,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.clients.ngsi_ld.cb:[634:641]\n==filip.clients.ngsi_v2.cb:[1689:1695]\n        )\n        headers = self.headers.copy()\n        try:\n            res = self.delete(url=url, headers=headers)\n            if res.ok:\n                self.logger.info(",
+            "message": "Similar lines in 2 files\n==filip.clients.ngsi_ld.cb:[634:641]\n==filip.clients.ngsi_v2.cb:[1689:1695]\n        )\n        headers = self.headers.copy()\n\n        try:\n            res = self.delete(url=url, headers=headers)\n            if res.ok:\n                self.logger.info(",
             "message-id": "R0801"
         },
         {
@@ -11239,7 +11239,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.clients.ngsi_ld.cb:[132:140]\n==filip.clients.ngsi_v2.cb:[125:132]\n        original_session = self.session\n        temporary_session = None\n        if self.session is None:\n            temporary_session = requests.Session()\n            self.session = temporary_session\n\n        try:",
+            "message": "Similar lines in 2 files\n==filip.clients.ngsi_ld.cb:[132:140]\n==filip.clients.ngsi_v2.cb:[125:132]\n        original_session = self.session\n        temporary_session = None\n        if self.session is None:\n            temporary_session = requests.Session()\n            self.session = temporary_session\n\n        try:\n",
             "message-id": "R0801"
         },
         {
@@ -11261,7 +11261,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[159:166]\n==filip.models.ngsi_v2.base:[368:376]\n        \"attribute value represents of the entity, for example \"\n        \"current_speed. Allowed characters \"\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n    )",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[159:166]\n==filip.models.ngsi_v2.base:[368:376]\n        \"attribute value represents of the entity, for example \"\n        \"current_speed. Allowed characters \"\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n        # Make it FIWARE-Safe\n    )",
             "message-id": "R0801"
         },
         {
@@ -11272,7 +11272,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[8:14]\n==filip.models.ngsi_v2.base:[470:476]\n    Point,\n    MultiPoint,\n    LineString,\n    MultiLineString,\n    Polygon,\n    MultiPolygon,",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_ld.context:[8:14]\n==filip.models.ngsi_v2.base:[470:476]\n                        Point,\n                        MultiPoint,\n                        LineString,\n                        MultiLineString,\n                        Polygon,\n                        MultiPolygon,",
             "message-id": "R0801"
         },
         {
@@ -11283,7 +11283,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_v2.base:[370:379]\n==filip.models.ngsi_v2.iot:[187:193]\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n    )\n    valid_name = field_validator(\"name\")(validate_fiware_attribute_name_regex)",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_v2.base:[370:379]\n==filip.models.ngsi_v2.iot:[187:193]\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n        # Make it FIWARE-Safe\n    )\n    valid_name = field_validator(\"name\")(validate_fiware_attribute_name_regex)\n\n",
             "message-id": "R0801"
         },
         {
@@ -11294,7 +11294,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.models.ngsi_v2.base:[217:223]\n==filip.models.ngsi_v2.iot:[149:157]\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n    )\n    valid_type = field_validator(\"type\")(validate_fiware_datatype_standard)\n\n",
+            "message": "Similar lines in 2 files\n==filip.models.ngsi_v2.base:[217:223]\n==filip.models.ngsi_v2.iot:[149:157]\n        \"are the ones in the plain ASCII set, except the following \"\n        \"ones: control characters, whitespace, &, ?, / and #.\",\n        max_length=256,\n        min_length=1,\n    )\n    valid_type = field_validator(\"type\")(validate_fiware_datatype_standard)",
             "message-id": "R0801"
         },
         {
@@ -11360,7 +11360,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "duplicate-code",
-            "message": "Similar lines in 2 files\n==filip.clients.ngsi_ld.cb:[603:610]\n==filip.clients.ngsi_v2.cb:[1272:1277]\n        headers = self.headers.copy()\n        params = {}\n        if entity_type:\n            params.update({\"type\": entity_type})\n        try:",
+            "message": "Similar lines in 2 files\n==filip.clients.ngsi_ld.cb:[603:610]\n==filip.clients.ngsi_v2.cb:[1272:1277]\n        headers = self.headers.copy()\n        params = {}\n\n        if entity_type:\n            params.update({\"type\": entity_type})\n\n        try:",
             "message-id": "R0801"
         },
         {
@@ -11514,7 +11514,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "cyclic-import",
-            "message": "Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.iota)",
+            "message": "Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.cb)",
             "message-id": "R0401"
         },
         {
@@ -11536,7 +11536,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "cyclic-import",
-            "message": "Cyclic import (filip.semantics.vocabulary -> filip.semantics.vocabulary.vocabulary)",
+            "message": "Cyclic import (filip.semantics.ontology_parser.post_processer -> filip.semantics.vocabulary_configurator)",
             "message-id": "R0401"
         },
         {
@@ -11547,7 +11547,7 @@
             "column": 0,
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "cyclic-import",
-            "message": "Cyclic import (filip.semantics.ontology_parser.post_processer -> filip.semantics.vocabulary_configurator)",
+            "message": "Cyclic import (filip.semantics.vocabulary -> filip.semantics.vocabulary.vocabulary)",
             "message-id": "R0401"
         },
         {
@@ -11603,17 +11603,6 @@
             "path": "filip/clients/ngsi_ld/cb.py",
             "symbol": "cyclic-import",
             "message": "Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.client)",
-            "message-id": "R0401"
-        },
-        {
-            "type": "refactor",
-            "module": "filip.clients.ngsi_ld.cb",
-            "obj": "",
-            "line": 1,
-            "column": 0,
-            "path": "filip/clients/ngsi_ld/cb.py",
-            "symbol": "cyclic-import",
-            "message": "Cyclic import (filip.clients.ngsi_v2 -> filip.clients.ngsi_v2.cb)",
             "message-id": "R0401"
         }
     ],
@@ -12170,7 +12159,7 @@
                 "error": 2,
                 "fatal": 0,
                 "info": 0,
-                "refactor": 84,
+                "refactor": 83,
                 "statement": 414,
                 "warning": 13
             }
@@ -12254,7 +12243,7 @@
             "no-else-continue": 3,
             "consider-using-in": 2,
             "duplicate-code": 55,
-            "cyclic-import": 11
+            "cyclic-import": 10
         },
         "code_type_count": {
             "code": 0,
@@ -12265,111 +12254,111 @@
         },
         "dependencies": {
             "filip.config": [
+                "filip.clients.ngsi_v2.client",
                 "filip",
                 "filip.semantics.semantics_models",
                 "filip.clients.ngsi_ld.cb",
                 "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_v2.client"
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.clients.ngsi_v2": [
-                "filip",
-                "filip.utils.cleanup",
-                "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
-                "filip.semantics.semantics_manager",
                 "filip.utils.filter",
-                "filip.clients.ngsi_v2.client"
+                "filip.utils.cleanup",
+                "filip.clients.ngsi_v2.client",
+                "filip",
+                "filip.clients.ngsi_v2.cb",
+                "filip.semantics.semantics_manager",
+                "filip.clients.ngsi_v2.iota"
             ],
             "typing_extensions": [
-                "filip.models.ngsi_v2.units",
                 "filip.models.ngsi_ld.context",
+                "filip.models.ngsi_v2.units",
                 "filip.models.ngsi_v2.base",
                 "filip.custom_types"
             ],
             "filip.models.base": [
-                "filip.models",
-                "filip.utils.validators",
-                "filip.clients.ngsi_v2.quantumleap",
-                "filip.semantics.vocabulary.source",
-                "filip.semantics.vocabulary.vocabulary",
-                "filip.models.ngsi_v2.iot",
                 "filip.semantics.ontology_parser.rdfparser",
-                "filip.semantics.semantics_models",
                 "filip.semantics.ontology_parser.vocabulary_builder",
-                "filip.models.ngsi_v2.base",
+                "filip.models",
                 "filip.models.ngsi_v2.context",
+                "filip.clients.ngsi_v2.client",
+                "filip.models.ngsi_v2.base",
+                "filip.semantics.semantics_models",
+                "filip.clients.ngsi_v2.quantumleap",
                 "filip.clients.ngsi_v2.cb",
-                "filip.models.ngsi_v2.units",
-                "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_ld.cb",
-                "filip.semantics.semantics_manager",
                 "filip.clients.base_http_client",
-                "filip.clients.ngsi_v2.client"
+                "filip.semantics.vocabulary.source",
+                "filip.models.ngsi_v2.units",
+                "filip.clients.ngsi_ld.cb",
+                "filip.semantics.vocabulary.vocabulary",
+                "filip.semantics.semantics_manager",
+                "filip.utils.validators",
+                "filip.clients.ngsi_v2.iota",
+                "filip.models.ngsi_v2.iot"
             ],
             "filip.models.ngsi_v2.iot": [
-                "filip.utils.iot",
                 "filip.clients.mqtt.client",
+                "filip.utils.filter",
+                "filip.utils.iot",
                 "filip.semantics.semantics_models",
-                "filip.clients.ngsi_v2.iota",
                 "filip.semantics.semantics_manager",
-                "filip.utils.filter"
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.semantics.vocabulary": [
-                "filip.semantics.vocabulary.combined_relations",
-                "filip.semantics.ontology_parser.post_processer",
-                "filip.semantics.vocabulary.entities",
-                "filip.semantics.vocabulary.source",
-                "filip.semantics.vocabulary.vocabulary",
                 "filip.semantics.ontology_parser.rdfparser",
                 "filip.semantics.ontology_parser.vocabulary_builder",
-                "filip.semantics.vocabulary.relation",
+                "filip.semantics.ontology_parser.post_processer",
+                "filip.semantics.vocabulary.source",
+                "filip.semantics.vocabulary.vocabulary",
+                "filip.semantics.vocabulary_configurator",
                 "filip.semantics.semantics_manager",
-                "filip.semantics.vocabulary_configurator"
+                "filip.semantics.vocabulary.combined_relations",
+                "filip.semantics.vocabulary.entities",
+                "filip.semantics.vocabulary.relation"
             ],
             "filip.models.ngsi_v2.context": [
-                "filip.clients.ngsi_v2.notification_commands",
+                "filip.utils.model_generation",
+                "filip.models.ngsi_v2",
+                "filip.models.ngsi_v2.subscriptions",
                 "filip.semantics.semantics_models",
                 "filip.clients.ngsi_ld.cb",
+                "filip.clients.ngsi_v2.notification_commands",
                 "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
                 "filip.semantics.semantics_manager",
-                "filip.models.ngsi_v2",
-                "filip.utils.model_generation",
-                "filip.models.ngsi_v2.subscriptions"
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.models": [
-                "filip.utils.cleanup",
                 "filip.semantics.semantics_models",
                 "filip.semantics.semantics_manager",
-                "filip.utils.filter"
+                "filip.utils.filter",
+                "filip.utils.cleanup"
             ],
             "filip.semantics.semantics_models": [
                 "filip.semantics.semantics_manager"
             ],
             "filip.utils.simple_ql": [
-                "filip.models.ngsi_v2.base",
+                "filip.clients.ngsi_v2.cb",
                 "filip.semantics.semantics_manager",
-                "filip.clients.ngsi_v2.cb"
+                "filip.models.ngsi_v2.base"
             ],
             "filip.utils.validators": [
-                "filip.utils",
-                "filip.models.ngsi_v2.iot",
-                "filip.models.ngsi_v2.base",
-                "filip.semantics.semantics_models",
                 "filip.models.ngsi_v2.context",
+                "filip.utils",
+                "filip.models.ngsi_v2.base",
                 "filip.utils.data",
+                "filip.models.ngsi_v2.subscriptions",
+                "filip.semantics.semantics_models",
                 "filip.models.ngsi_ld.context",
                 "filip.models.base",
-                "filip.models.ngsi_v2.subscriptions"
+                "filip.models.ngsi_v2.iot"
             ],
             "filip.semantics.vocabulary.entities": [
                 "filip.semantics.semantics_models",
                 "filip.semantics.vocabulary"
             ],
             "filip.semantics.vocabulary_configurator": [
-                "filip.semantics.ontology_parser.post_processer",
-                "filip.semantics.semantics_models"
+                "filip.semantics.semantics_models",
+                "filip.semantics.ontology_parser.post_processer"
             ],
             "filip.semantics.semantics_manager": [
                 "filip.semantics.semantics_models"
@@ -12387,8 +12376,8 @@
                 "filip.semantics.vocabulary"
             ],
             "filip.semantics.vocabulary.source": [
-                "filip.semantics.vocabulary.entities",
                 "filip.semantics.vocabulary",
+                "filip.semantics.vocabulary.entities",
                 "filip.semantics.vocabulary.relation"
             ],
             "filip.semantics.vocabulary.vocabulary": [
@@ -12400,12 +12389,12 @@
                 "filip.semantics.ontology_parser.rdfparser"
             ],
             "filip.models.ngsi_v2.base": [
-                "filip.models.ngsi_v2.iot",
-                "filip.clients.ngsi_ld.cb",
-                "filip.clients.ngsi_v2.cb",
                 "filip.models.ngsi_v2.context",
                 "filip.models.ngsi_v2.subscriptions",
-                "filip.models.ngsi_v2.registrations"
+                "filip.clients.ngsi_ld.cb",
+                "filip.clients.ngsi_v2.cb",
+                "filip.models.ngsi_v2.registrations",
+                "filip.models.ngsi_v2.iot"
             ],
             "filip.custom_types": [
                 "filip.utils.validators",
@@ -12430,9 +12419,9 @@
                 "filip.utils.cleanup"
             ],
             "filip.models.ngsi_ld.context": [
-                "filip.utils.cleanup",
                 "filip.clients.ngsi_v2.quantumleap",
-                "filip.clients.ngsi_ld.cb"
+                "filip.clients.ngsi_ld.cb",
+                "filip.utils.cleanup"
             ],
             "filip.models.ngsi_v2.subscriptions": [
                 "filip.clients.ngsi_v2.cb",
@@ -12441,26 +12430,26 @@
                 "filip.clients.ngsi_v2.notification_commands"
             ],
             "filip.utils.filter": [
-                "filip.clients.ngsi_v2.iota",
-                "filip.utils.iot"
+                "filip.utils.iot",
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.utils": [
-                "filip.clients.mqtt.encoder.base_encoder",
-                "filip.clients.base_http_client"
+                "filip.clients.base_http_client",
+                "filip.clients.mqtt.encoder.base_encoder"
             ],
             "filip.clients.mqtt.client": [
                 "filip.clients.mqtt"
             ],
             "filip.clients.mqtt.encoder": [
                 "filip.clients.mqtt.encoder.json",
-                "filip.clients.mqtt.encoder.ulralight",
-                "filip.clients.mqtt.client"
+                "filip.clients.mqtt.client",
+                "filip.clients.mqtt.encoder.ulralight"
             ],
             "filip.models.mqtt": [
                 "filip.clients.mqtt.encoder.json",
-                "filip.clients.mqtt.encoder.ulralight",
+                "filip.clients.mqtt.client",
                 "filip.clients.mqtt.encoder.base_encoder",
-                "filip.clients.mqtt.client"
+                "filip.clients.mqtt.encoder.ulralight"
             ],
             "filip.clients.mqtt.encoder.base_encoder": [
                 "filip.clients.mqtt.encoder"
@@ -12473,12 +12462,12 @@
             ],
             "filip.clients.ngsi_v2.cb": [
                 "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_v2",
-                "filip.clients.ngsi_v2.notification_commands"
+                "filip.clients.ngsi_v2.notification_commands",
+                "filip.clients.ngsi_v2"
             ],
             "filip.clients.ngsi_v2.iota": [
-                "filip.clients.ngsi_v2",
-                "filip.clients.ngsi_v2.cb"
+                "filip.clients.ngsi_v2.cb",
+                "filip.clients.ngsi_v2"
             ],
             "filip.clients.ngsi_v2.quantumleap": [
                 "filip.clients.ngsi_v2"
@@ -12487,16 +12476,16 @@
                 "filip.clients.ngsi_v2"
             ],
             "filip.clients.base_http_client": [
+                "filip.clients.ngsi_v2.client",
                 "filip.clients.ngsi_v2.quantumleap",
                 "filip.clients.ngsi_ld.cb",
                 "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_v2.client"
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.clients.exceptions": [
-                "filip.clients.ngsi_v2.iota",
+                "filip.clients.ngsi_v2.cb",
                 "filip.clients.ngsi_v2.quantumleap",
-                "filip.clients.ngsi_v2.cb"
+                "filip.clients.ngsi_v2.iota"
             ],
             "packaging.version": [
                 "filip.clients.ngsi_v2.cb"
@@ -12537,7 +12526,7 @@
         "error": 165,
         "fatal": 0,
         "info": 0,
-        "refactor": 268,
+        "refactor": 267,
         "statement": 7176,
         "warning": 217,
         "global_note": 0,
@@ -13192,111 +13181,111 @@
         },
         "dependencies": {
             "filip.config": [
+                "filip.clients.ngsi_v2.client",
                 "filip",
-                "filip.clients.ngsi_ld.cb",
                 "filip.semantics.semantics_models",
+                "filip.clients.ngsi_ld.cb",
                 "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_v2.client"
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.clients.ngsi_v2": [
-                "filip",
-                "filip.utils.cleanup",
-                "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
-                "filip.semantics.semantics_manager",
                 "filip.utils.filter",
-                "filip.clients.ngsi_v2.client"
+                "filip.utils.cleanup",
+                "filip.clients.ngsi_v2.client",
+                "filip",
+                "filip.clients.ngsi_v2.cb",
+                "filip.semantics.semantics_manager",
+                "filip.clients.ngsi_v2.iota"
             ],
             "typing_extensions": [
-                "filip.models.ngsi_v2.units",
+                "filip.custom_types",
                 "filip.models.ngsi_ld.context",
-                "filip.models.ngsi_v2.base",
-                "filip.custom_types"
+                "filip.models.ngsi_v2.units",
+                "filip.models.ngsi_v2.base"
             ],
             "filip.models.base": [
-                "filip.models",
-                "filip.utils.validators",
-                "filip.clients.ngsi_v2.quantumleap",
-                "filip.semantics.vocabulary.source",
-                "filip.semantics.vocabulary.vocabulary",
-                "filip.models.ngsi_v2.iot",
-                "filip.models.ngsi_v2.base",
-                "filip.clients.ngsi_ld.cb",
-                "filip.semantics.ontology_parser.vocabulary_builder",
-                "filip.clients.ngsi_v2.cb",
-                "filip.models.ngsi_v2.context",
                 "filip.semantics.ontology_parser.rdfparser",
-                "filip.clients.ngsi_v2.iota",
-                "filip.models.ngsi_v2.units",
+                "filip.models",
+                "filip.semantics.vocabulary.vocabulary",
+                "filip.semantics.ontology_parser.vocabulary_builder",
+                "filip.models.ngsi_v2.context",
+                "filip.clients.ngsi_v2.client",
+                "filip.models.ngsi_v2.base",
+                "filip.clients.ngsi_v2.quantumleap",
                 "filip.semantics.semantics_models",
-                "filip.semantics.semantics_manager",
+                "filip.clients.ngsi_ld.cb",
+                "filip.semantics.vocabulary.source",
+                "filip.models.ngsi_v2.units",
                 "filip.clients.base_http_client",
-                "filip.clients.ngsi_v2.client"
+                "filip.clients.ngsi_v2.cb",
+                "filip.semantics.semantics_manager",
+                "filip.utils.validators",
+                "filip.clients.ngsi_v2.iota",
+                "filip.models.ngsi_v2.iot"
             ],
             "filip.models.ngsi_v2.iot": [
-                "filip.utils.iot",
                 "filip.clients.mqtt.client",
+                "filip.utils.filter",
+                "filip.utils.iot",
                 "filip.semantics.semantics_models",
-                "filip.clients.ngsi_v2.iota",
                 "filip.semantics.semantics_manager",
-                "filip.utils.filter"
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.semantics.vocabulary": [
-                "filip.semantics.vocabulary.combined_relations",
-                "filip.semantics.ontology_parser.post_processer",
-                "filip.semantics.vocabulary.source",
-                "filip.semantics.vocabulary.entities",
-                "filip.semantics.vocabulary.vocabulary",
                 "filip.semantics.ontology_parser.rdfparser",
                 "filip.semantics.ontology_parser.vocabulary_builder",
-                "filip.semantics.vocabulary.relation",
+                "filip.semantics.ontology_parser.post_processer",
+                "filip.semantics.vocabulary.source",
+                "filip.semantics.vocabulary.vocabulary",
                 "filip.semantics.vocabulary_configurator",
-                "filip.semantics.semantics_manager"
+                "filip.semantics.semantics_manager",
+                "filip.semantics.vocabulary.combined_relations",
+                "filip.semantics.vocabulary.entities",
+                "filip.semantics.vocabulary.relation"
             ],
             "filip.models.ngsi_v2.context": [
-                "filip.clients.ngsi_v2.notification_commands",
-                "filip.clients.ngsi_ld.cb",
-                "filip.semantics.semantics_models",
-                "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
-                "filip.semantics.semantics_manager",
-                "filip.models.ngsi_v2",
                 "filip.utils.model_generation",
-                "filip.models.ngsi_v2.subscriptions"
+                "filip.models.ngsi_v2",
+                "filip.models.ngsi_v2.subscriptions",
+                "filip.semantics.semantics_models",
+                "filip.clients.ngsi_ld.cb",
+                "filip.clients.ngsi_v2.notification_commands",
+                "filip.clients.ngsi_v2.cb",
+                "filip.semantics.semantics_manager",
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.models": [
-                "filip.utils.cleanup",
-                "filip.semantics.semantics_manager",
                 "filip.semantics.semantics_models",
-                "filip.utils.filter"
+                "filip.semantics.semantics_manager",
+                "filip.utils.filter",
+                "filip.utils.cleanup"
             ],
             "filip.semantics.semantics_models": [
                 "filip.semantics.semantics_manager"
             ],
             "filip.utils.simple_ql": [
-                "filip.models.ngsi_v2.base",
+                "filip.clients.ngsi_v2.cb",
                 "filip.semantics.semantics_manager",
-                "filip.clients.ngsi_v2.cb"
+                "filip.models.ngsi_v2.base"
             ],
             "filip.utils.validators": [
                 "filip.utils",
-                "filip.models.ngsi_v2.iot",
-                "filip.models.ngsi_v2.base",
-                "filip.semantics.semantics_models",
                 "filip.utils.data",
+                "filip.models.ngsi_v2.base",
                 "filip.models.ngsi_v2.context",
+                "filip.models.ngsi_v2.subscriptions",
+                "filip.semantics.semantics_models",
                 "filip.models.ngsi_ld.context",
                 "filip.models.base",
-                "filip.models.ngsi_v2.subscriptions"
+                "filip.models.ngsi_v2.iot"
             ],
             "filip.semantics.vocabulary.entities": [
                 "filip.semantics.semantics_models",
                 "filip.semantics.vocabulary"
             ],
             "filip.semantics.vocabulary_configurator": [
-                "filip.semantics.ontology_parser.post_processer",
-                "filip.semantics.semantics_models"
+                "filip.semantics.semantics_models",
+                "filip.semantics.ontology_parser.post_processer"
             ],
             "filip.semantics.semantics_manager": [
                 "filip.semantics.semantics_models"
@@ -13314,8 +13303,8 @@
                 "filip.semantics.vocabulary"
             ],
             "filip.semantics.vocabulary.source": [
-                "filip.semantics.vocabulary.entities",
                 "filip.semantics.vocabulary",
+                "filip.semantics.vocabulary.entities",
                 "filip.semantics.vocabulary.relation"
             ],
             "filip.semantics.vocabulary.vocabulary": [
@@ -13327,12 +13316,12 @@
                 "filip.semantics.ontology_parser.rdfparser"
             ],
             "filip.models.ngsi_v2.base": [
-                "filip.models.ngsi_v2.iot",
-                "filip.clients.ngsi_ld.cb",
                 "filip.models.ngsi_v2.context",
-                "filip.clients.ngsi_v2.cb",
                 "filip.models.ngsi_v2.subscriptions",
-                "filip.models.ngsi_v2.registrations"
+                "filip.clients.ngsi_ld.cb",
+                "filip.clients.ngsi_v2.cb",
+                "filip.models.ngsi_v2.registrations",
+                "filip.models.ngsi_v2.iot"
             ],
             "filip.custom_types": [
                 "filip.utils.validators",
@@ -13357,37 +13346,37 @@
                 "filip.utils.cleanup"
             ],
             "filip.models.ngsi_ld.context": [
-                "filip.utils.cleanup",
                 "filip.clients.ngsi_v2.quantumleap",
-                "filip.clients.ngsi_ld.cb"
+                "filip.clients.ngsi_ld.cb",
+                "filip.utils.cleanup"
             ],
             "filip.models.ngsi_v2.subscriptions": [
                 "filip.clients.ngsi_v2.cb",
+                "filip.clients.ngsi_v2.notification_commands",
                 "filip.clients.ngsi_v2.quantumleap",
-                "filip.utils.filter",
-                "filip.clients.ngsi_v2.notification_commands"
+                "filip.utils.filter"
             ],
             "filip.utils.filter": [
-                "filip.clients.ngsi_v2.iota",
-                "filip.utils.iot"
+                "filip.utils.iot",
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.utils": [
-                "filip.clients.mqtt.encoder.base_encoder",
-                "filip.clients.base_http_client"
+                "filip.clients.base_http_client",
+                "filip.clients.mqtt.encoder.base_encoder"
             ],
             "filip.clients.mqtt.client": [
                 "filip.clients.mqtt"
             ],
             "filip.clients.mqtt.encoder": [
                 "filip.clients.mqtt.encoder.json",
-                "filip.clients.mqtt.encoder.ulralight",
-                "filip.clients.mqtt.client"
+                "filip.clients.mqtt.client",
+                "filip.clients.mqtt.encoder.ulralight"
             ],
             "filip.models.mqtt": [
                 "filip.clients.mqtt.encoder.json",
-                "filip.clients.mqtt.encoder.ulralight",
+                "filip.clients.mqtt.client",
                 "filip.clients.mqtt.encoder.base_encoder",
-                "filip.clients.mqtt.client"
+                "filip.clients.mqtt.encoder.ulralight"
             ],
             "filip.clients.mqtt.encoder.base_encoder": [
                 "filip.clients.mqtt.encoder"
@@ -13400,12 +13389,12 @@
             ],
             "filip.clients.ngsi_v2.cb": [
                 "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_v2",
-                "filip.clients.ngsi_v2.notification_commands"
+                "filip.clients.ngsi_v2.notification_commands",
+                "filip.clients.ngsi_v2"
             ],
             "filip.clients.ngsi_v2.iota": [
-                "filip.clients.ngsi_v2",
-                "filip.clients.ngsi_v2.cb"
+                "filip.clients.ngsi_v2.cb",
+                "filip.clients.ngsi_v2"
             ],
             "filip.clients.ngsi_v2.quantumleap": [
                 "filip.clients.ngsi_v2"
@@ -13414,16 +13403,16 @@
                 "filip.clients.ngsi_v2"
             ],
             "filip.clients.base_http_client": [
+                "filip.clients.ngsi_v2.client",
                 "filip.clients.ngsi_v2.quantumleap",
                 "filip.clients.ngsi_ld.cb",
                 "filip.clients.ngsi_v2.cb",
-                "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_v2.client"
+                "filip.clients.ngsi_v2.iota"
             ],
             "filip.clients.exceptions": [
+                "filip.clients.ngsi_v2.cb",
                 "filip.clients.ngsi_v2.quantumleap",
-                "filip.clients.ngsi_v2.iota",
-                "filip.clients.ngsi_v2.cb"
+                "filip.clients.ngsi_v2.iota"
             ],
             "packaging.version": [
                 "filip.clients.ngsi_v2.cb"
