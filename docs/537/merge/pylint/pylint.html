@@ -634,7 +634,10 @@
         &#34;If attrs is not used, the order is arbitrary. &#34;
         &#34;Example:&#34;
         &#34;[ &#39;Ford&#39;, &#39;black&#39;, 78.3 ]&#34;,
-    )</pre></td>
+    )
+
+
+# NGSIv2 entity models</pre></td>
             </tr>
             
             <tr>
@@ -688,6 +691,7 @@
         json_schema_extra={&#34;example&#34;: &#34;Room&#34;},
         max_length=256,
         min_length=1,
+        # pattern=FiwareRegex.standard.value,  # Make it FIWARE-Safe
         frozen=True,
     )</pre></td>
             </tr>
@@ -743,7 +747,7 @@
         description=&#34;Id of an entity in an NGSI context broker. Allowed &#34;
         &#34;characters are the ones in the plain ASCII set, except &#34;
         &#34;the following ones: control characters, &#34;
-        &#34;whitespace, &amp;, ?, / and #.&#34;</pre></td>
+        &#34;whitespace, &amp;, ?, / and #.&#34;,</pre></td>
             </tr>
             
             <tr>
@@ -767,9 +771,7 @@
         max_length=256,
         min_length=1,
     )
-    valid_type = field_validator(&#34;type&#34;)(validate_fiware_datatype_standard)
-
-</pre></td>
+    valid_type = field_validator(&#34;type&#34;)(validate_fiware_datatype_standard)</pre></td>
             </tr>
             
             <tr>
@@ -856,6 +858,7 @@
         &#34;ones: control characters, whitespace, &amp;, ?, / and #.&#34;,
         max_length=256,
         min_length=1,
+        # pattern=FiwareRegex.string_protect.value,
         # Make it FIWARE-Safe
     )</pre></td>
             </tr>
@@ -871,6 +874,8 @@
 ==filip.semantics.ontology_parser.vocabulary_builder:[14:25]
 ==filip.semantics.vocabulary.vocabulary:[93:106]
 class IdType(str, Enum):
+    &#34;&#34;&#34;Type of object that is referenced by an id/iri&#34;&#34;&#34;
+
     class_ = &#34;Class&#34;
     object_property = &#34;Object Property&#34;
     data_property = &#34;Data Property&#34;
@@ -1098,15 +1103,15 @@ class IdType(str, Enum):
                 <td>R0801</td>
                 <td></td>
                 <td><pre>Similar lines in 2 files
-==filip.models.ngsi_ld.context:[7:14]
-==filip.models.ngsi_v2.base:[7:14]
-from geojson_pydantic import (
-    Point,
-    MultiPoint,
-    LineString,
-    MultiLineString,
-    Polygon,
-    MultiPolygon,</pre></td>
+==filip.models.ngsi_ld.context:[880:887]
+==filip.models.ngsi_v2.subscriptions:[103:112]
+        description=&#34;is an array with the notification data itself which &#34;
+        &#34;includes the entity and all concerned attributes. Each &#34;
+        &#34;element in the array corresponds to a different entity. &#34;
+        &#34;By default, the entities are represented in normalized &#34;
+        &#34;mode. However, using the attrsFormat modifier, a &#34;
+        &#34;simplified representation mode can be requested.&#34;
+    )</pre></td>
             </tr>
             
             <tr>
@@ -1117,17 +1122,15 @@ from geojson_pydantic import (
                 <td>R0801</td>
                 <td></td>
                 <td><pre>Similar lines in 2 files
-==filip.models.ngsi_ld.context:[880:887]
-==filip.models.ngsi_v2.subscriptions:[103:112]
-        description=&#34;is an array with the notification data itself which &#34;
-        &#34;includes the entity and all concerned attributes. Each &#34;
-        &#34;element in the array corresponds to a different entity. &#34;
-        &#34;By default, the entities are represented in normalized &#34;
-        &#34;mode. However, using the attrsFormat modifier, a &#34;
-        &#34;simplified representation mode can be requested.&#34;
-    )
-
-</pre></td>
+==filip.models.ngsi_ld.context:[7:14]
+==filip.models.ngsi_v2.base:[7:14]
+from geojson_pydantic import (
+    Point,
+    MultiPoint,
+    LineString,
+    MultiLineString,
+    Polygon,
+    MultiPolygon,</pre></td>
             </tr>
             
             <tr>
@@ -1151,6 +1154,23 @@ from geojson_pydantic import (
 
         return True
 
+    def is_logically_equivalent_to(
+        self,
+        datatype: &#34;Datatype&#34;,
+        vocabulary: &#34;Vocabulary&#34;,
+        old_vocabulary: &#34;Vocabulary&#34;,
+    ) -&gt; bool:
+        &#34;&#34;&#34;Test if this datatype is logically equivalent to the given datatype
+
+        Args:
+            datatype (Datatype): Datatype to compare against
+            vocabulary (Vocabulary): Not used, but needed to keep signature the
+                same as other entities
+            old_vocabulary (Vocabulary): Not used, but needed to keep signature
+                the same as other entities
+        Returns:
+            bool
+        &#34;&#34;&#34;
 </pre></td>
             </tr>
             
@@ -1228,7 +1248,6 @@ from geojson_pydantic import (
 ==filip.clients.ngsi_v2.cb:[1689:1695]
         )
         headers = self.headers.copy()
-
         try:
             res = self.delete(url=url, headers=headers)
             if res.ok:
@@ -1287,8 +1306,7 @@ from geojson_pydantic import (
             temporary_session = requests.Session()
             self.session = temporary_session
 
-        try:
-</pre></td>
+        try:</pre></td>
             </tr>
             
             <tr>
@@ -1307,6 +1325,24 @@ from geojson_pydantic import (
             if res.ok:
                 return res.json()
             res.raise_for_status()</pre></td>
+            </tr>
+            
+            <tr>
+                <td>1</td>
+                <td>0</td>
+                <td>refactor</td>
+                <td><code>duplicate-code</code></td>
+                <td>R0801</td>
+                <td></td>
+                <td><pre>Similar lines in 2 files
+==filip.models.ngsi_v2.registrations:[131:137]
+==filip.models.ngsi_v2.subscriptions:[706:712]
+        &#34;attribute is set to expired (no matter if the client &#34;
+        &#34;updates it to active/inactive). Also, for subscriptions &#34;
+        &#34;experiencing problems with notifications, the status is &#34;
+        &#34;set to failed. As soon as the notifications start working &#34;
+        &#34;again, the status is changed back to active.&#34;,
+    )</pre></td>
             </tr>
             
             <tr>
@@ -1390,24 +1426,6 @@ from geojson_pydantic import (
                 <td>R0801</td>
                 <td></td>
                 <td><pre>Similar lines in 2 files
-==filip.models.ngsi_v2.registrations:[131:137]
-==filip.models.ngsi_v2.subscriptions:[706:712]
-        &#34;attribute is set to expired (no matter if the client &#34;
-        &#34;updates it to active/inactive). Also, for subscriptions &#34;
-        &#34;experiencing problems with notifications, the status is &#34;
-        &#34;set to failed. As soon as the notifications start working &#34;
-        &#34;again, the status is changed back to active.&#34;,
-    )</pre></td>
-            </tr>
-            
-            <tr>
-                <td>1</td>
-                <td>0</td>
-                <td>refactor</td>
-                <td><code>duplicate-code</code></td>
-                <td>R0801</td>
-                <td></td>
-                <td><pre>Similar lines in 2 files
 ==filip.semantics.ontology_parser.rdfparser:[77:87]
 ==filip.semantics.vocabulary.vocabulary:[551:570]
         if &#34;#&#34; in iri:
@@ -1429,6 +1447,25 @@ from geojson_pydantic import (
         Returns:
             Entity or None if iri does not belong to an Entity
         &#34;&#34;&#34;</pre></td>
+            </tr>
+            
+            <tr>
+                <td>1</td>
+                <td>0</td>
+                <td>refactor</td>
+                <td><code>duplicate-code</code></td>
+                <td>R0801</td>
+                <td></td>
+                <td><pre>Similar lines in 2 files
+==filip.clients.mqtt.encoder.json:[23:30]
+==filip.clients.mqtt.encoder.ulralight:[29:38]
+        return apikey, device_id, payload
+
+    def encode_msg(self, device_id, payload: Any, msg_type: IoTAMQTTMessageType) -&gt; str:
+        if msg_type == IoTAMQTTMessageType.SINGLE:
+            return payload
+        elif msg_type == IoTAMQTTMessageType.MULTI:
+            payload = super()._parse_timestamp(payload=payload)</pre></td>
             </tr>
             
             <tr>
@@ -1494,10 +1531,8 @@ from geojson_pydantic import (
 ==filip.clients.ngsi_v2.cb:[1272:1277]
         headers = self.headers.copy()
         params = {}
-
         if entity_type:
             params.update({&#34;type&#34;: entity_type})
-
         try:</pre></td>
             </tr>
             
@@ -1514,8 +1549,10 @@ from geojson_pydantic import (
         url = urljoin(self.base_url, f&#34;{self._url_version}/entities/{entity_id}&#34;)
         headers = self.headers.copy()
         params = {}
+
         if entity_type:
-            params.update({&#34;type&#34;: entity_type})</pre></td>
+            params.update({&#34;type&#34;: entity_type})
+</pre></td>
             </tr>
             
             <tr>
@@ -1577,6 +1614,40 @@ from geojson_pydantic import (
                 <td>R0801</td>
                 <td></td>
                 <td><pre>Similar lines in 2 files
+==filip.clients.ngsi_ld.cb:[179:184]
+==filip.clients.ngsi_v2.iota:[69:74]
+            if res.ok:
+                return res.json()
+            res.raise_for_status()
+        except requests.RequestException as err:
+            self.logger.error(err)</pre></td>
+            </tr>
+            
+            <tr>
+                <td>1</td>
+                <td>0</td>
+                <td>refactor</td>
+                <td><code>duplicate-code</code></td>
+                <td>R0801</td>
+                <td></td>
+                <td><pre>Similar lines in 2 files
+==filip.clients.ngsi_v2.cb:[1233:1238]
+==filip.clients.ngsi_v2.iota:[259:264]
+        try:
+            res = self.put(
+                url=url,
+                headers=headers,
+                params=params,</pre></td>
+            </tr>
+            
+            <tr>
+                <td>1</td>
+                <td>0</td>
+                <td>refactor</td>
+                <td><code>duplicate-code</code></td>
+                <td>R0801</td>
+                <td></td>
+                <td><pre>Similar lines in 2 files
 ==filip.clients.ngsi_v2.cb:[1690:1695]
 ==filip.clients.ngsi_v2.quantumleap:[253:258]
         headers = self.headers.copy()
@@ -1611,23 +1682,6 @@ from geojson_pydantic import (
                 <td>R0801</td>
                 <td></td>
                 <td><pre>Similar lines in 2 files
-==filip.clients.ngsi_ld.cb:[179:184]
-==filip.clients.ngsi_v2.iota:[69:74]
-            if res.ok:
-                return res.json()
-            res.raise_for_status()
-        except requests.RequestException as err:
-            self.logger.error(err)</pre></td>
-            </tr>
-            
-            <tr>
-                <td>1</td>
-                <td>0</td>
-                <td>refactor</td>
-                <td><code>duplicate-code</code></td>
-                <td>R0801</td>
-                <td></td>
-                <td><pre>Similar lines in 2 files
 ==filip.clients.ngsi_v2.iota:[67:72]
 ==filip.clients.ngsi_v2.quantumleap:[71:76]
         try:
@@ -1635,42 +1689,6 @@ from geojson_pydantic import (
             if res.ok:
                 return res.json()
             res.raise_for_status()</pre></td>
-            </tr>
-            
-            <tr>
-                <td>1</td>
-                <td>0</td>
-                <td>refactor</td>
-                <td><code>duplicate-code</code></td>
-                <td>R0801</td>
-                <td></td>
-                <td><pre>Similar lines in 2 files
-==filip.clients.ngsi_v2.cb:[1233:1238]
-==filip.clients.ngsi_v2.iota:[259:264]
-        try:
-            res = self.put(
-                url=url,
-                headers=headers,
-                params=params,</pre></td>
-            </tr>
-            
-            <tr>
-                <td>1</td>
-                <td>0</td>
-                <td>refactor</td>
-                <td><code>duplicate-code</code></td>
-                <td>R0801</td>
-                <td></td>
-                <td><pre>Similar lines in 2 files
-==filip.clients.mqtt.encoder.json:[23:30]
-==filip.clients.mqtt.encoder.ulralight:[29:38]
-        return apikey, device_id, payload
-
-    def encode_msg(self, device_id, payload: Any, msg_type: IoTAMQTTMessageType) -&gt; str:
-        if msg_type == IoTAMQTTMessageType.SINGLE:
-            return payload
-        elif msg_type == IoTAMQTTMessageType.MULTI:
-            payload = super()._parse_timestamp(payload=payload)</pre></td>
             </tr>
             
             <tr>
@@ -1714,16 +1732,6 @@ from filip.semantics.vocabulary import (
                 <td><code>cyclic-import</code></td>
                 <td>R0401</td>
                 <td></td>
-                <td><pre>Cyclic import (filip.models.base -&gt; filip.utils.validators)</pre></td>
-            </tr>
-            
-            <tr>
-                <td>1</td>
-                <td>0</td>
-                <td>refactor</td>
-                <td><code>cyclic-import</code></td>
-                <td>R0401</td>
-                <td></td>
                 <td><pre>Cyclic import (filip -&gt; filip.clients.ngsi_v2 -&gt; filip.clients.ngsi_v2.quantumleap)</pre></td>
             </tr>
             
@@ -1734,7 +1742,17 @@ from filip.semantics.vocabulary import (
                 <td><code>cyclic-import</code></td>
                 <td>R0401</td>
                 <td></td>
-                <td><pre>Cyclic import (filip.clients.ngsi_v2 -&gt; filip.clients.ngsi_v2.iota)</pre></td>
+                <td><pre>Cyclic import (filip.models.base -&gt; filip.utils.validators)</pre></td>
+            </tr>
+            
+            <tr>
+                <td>1</td>
+                <td>0</td>
+                <td>refactor</td>
+                <td><code>cyclic-import</code></td>
+                <td>R0401</td>
+                <td></td>
+                <td><pre>Cyclic import (filip.clients.ngsi_v2 -&gt; filip.clients.ngsi_v2.cb)</pre></td>
             </tr>
             
             <tr>
@@ -1784,7 +1802,17 @@ from filip.semantics.vocabulary import (
                 <td><code>cyclic-import</code></td>
                 <td>R0401</td>
                 <td></td>
-                <td><pre>Cyclic import (filip.clients.mqtt.encoder -&gt; filip.clients.mqtt.encoder.json)</pre></td>
+                <td><pre>Cyclic import (filip.clients.ngsi_v2 -&gt; filip.clients.ngsi_v2.client)</pre></td>
+            </tr>
+            
+            <tr>
+                <td>1</td>
+                <td>0</td>
+                <td>refactor</td>
+                <td><code>cyclic-import</code></td>
+                <td>R0401</td>
+                <td></td>
+                <td><pre>Cyclic import (filip.clients.ngsi_v2 -&gt; filip.clients.ngsi_v2.iota)</pre></td>
             </tr>
             
             <tr>
@@ -1804,17 +1832,7 @@ from filip.semantics.vocabulary import (
                 <td><code>cyclic-import</code></td>
                 <td>R0401</td>
                 <td></td>
-                <td><pre>Cyclic import (filip.clients.ngsi_v2 -&gt; filip.clients.ngsi_v2.client)</pre></td>
-            </tr>
-            
-            <tr>
-                <td>1</td>
-                <td>0</td>
-                <td>refactor</td>
-                <td><code>cyclic-import</code></td>
-                <td>R0401</td>
-                <td></td>
-                <td><pre>Cyclic import (filip.clients.ngsi_v2 -&gt; filip.clients.ngsi_v2.cb)</pre></td>
+                <td><pre>Cyclic import (filip.clients.mqtt.encoder -&gt; filip.clients.mqtt.encoder.json)</pre></td>
             </tr>
             
             <tr>
@@ -11747,28 +11765,18 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>too-many-lines</td>
-                <td>5</td>
+                <td>invalid-name</td>
+                <td>111</td>
             </tr>
             
             <tr>
-                <td>no-else-raise</td>
-                <td>5</td>
+                <td>unspecified-encoding</td>
+                <td>4</td>
             </tr>
             
             <tr>
-                <td>protected-access</td>
-                <td>11</td>
-            </tr>
-            
-            <tr>
-                <td>no-else-return</td>
-                <td>53</td>
-            </tr>
-            
-            <tr>
-                <td>broad-exception-raised</td>
-                <td>10</td>
+                <td>raise-missing-from</td>
+                <td>8</td>
             </tr>
             
             <tr>
@@ -11777,8 +11785,28 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>unnecessary-dunder-call</td>
-                <td>14</td>
+                <td>broad-exception-raised</td>
+                <td>10</td>
+            </tr>
+            
+            <tr>
+                <td>f-string-without-interpolation</td>
+                <td>21</td>
+            </tr>
+            
+            <tr>
+                <td>too-many-nested-blocks</td>
+                <td>3</td>
+            </tr>
+            
+            <tr>
+                <td>unidiomatic-typecheck</td>
+                <td>15</td>
+            </tr>
+            
+            <tr>
+                <td>no-else-return</td>
+                <td>53</td>
             </tr>
             
             <tr>
@@ -11787,63 +11815,23 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>too-many-return-statements</td>
-                <td>5</td>
-            </tr>
-            
-            <tr>
-                <td>inconsistent-return-statements</td>
-                <td>43</td>
-            </tr>
-            
-            <tr>
-                <td>try-except-raise</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>logging-fstring-interpolation</td>
-                <td>13</td>
-            </tr>
-            
-            <tr>
-                <td>invalid-name</td>
-                <td>111</td>
-            </tr>
-            
-            <tr>
-                <td>too-many-arguments</td>
-                <td>17</td>
-            </tr>
-            
-            <tr>
-                <td>redefined-outer-name</td>
-                <td>4</td>
-            </tr>
-            
-            <tr>
-                <td>unneeded-not</td>
-                <td>8</td>
-            </tr>
-            
-            <tr>
-                <td>import-outside-toplevel</td>
-                <td>17</td>
-            </tr>
-            
-            <tr>
                 <td>too-many-statements</td>
                 <td>5</td>
             </tr>
             
             <tr>
-                <td>too-many-public-methods</td>
-                <td>3</td>
+                <td>unused-variable</td>
+                <td>16</td>
             </tr>
             
             <tr>
                 <td>superfluous-parens</td>
                 <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>too-many-lines</td>
+                <td>5</td>
             </tr>
             
             <tr>
@@ -11862,8 +11850,13 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>raise-missing-from</td>
-                <td>8</td>
+                <td>import-outside-toplevel</td>
+                <td>17</td>
+            </tr>
+            
+            <tr>
+                <td>too-many-return-statements</td>
+                <td>5</td>
             </tr>
             
             <tr>
@@ -11877,13 +11870,18 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>super-with-arguments</td>
-                <td>5</td>
+                <td>unnecessary-dunder-call</td>
+                <td>14</td>
             </tr>
             
             <tr>
-                <td>unused-variable</td>
-                <td>16</td>
+                <td>protected-access</td>
+                <td>11</td>
+            </tr>
+            
+            <tr>
+                <td>super-with-arguments</td>
+                <td>5</td>
             </tr>
             
             <tr>
@@ -11892,8 +11890,8 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>too-many-nested-blocks</td>
-                <td>3</td>
+                <td>inconsistent-return-statements</td>
+                <td>43</td>
             </tr>
             
             <tr>
@@ -11904,6 +11902,11 @@ from filip.semantics.vocabulary import (
             <tr>
                 <td>consider-using-get</td>
                 <td>2</td>
+            </tr>
+            
+            <tr>
+                <td>unneeded-not</td>
+                <td>8</td>
             </tr>
             
             <tr>
@@ -11922,38 +11925,43 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>unidiomatic-typecheck</td>
-                <td>15</td>
-            </tr>
-            
-            <tr>
                 <td>ungrouped-imports</td>
                 <td>2</td>
             </tr>
             
             <tr>
-                <td>unspecified-encoding</td>
-                <td>4</td>
+                <td>no-else-raise</td>
+                <td>5</td>
             </tr>
             
             <tr>
-                <td>f-string-without-interpolation</td>
-                <td>21</td>
-            </tr>
-            
-            <tr>
-                <td>missing-module-docstring</td>
-                <td>8</td>
-            </tr>
-            
-            <tr>
-                <td>wrong-import-position</td>
-                <td>4</td>
-            </tr>
-            
-            <tr>
-                <td>reimported</td>
+                <td>try-except-raise</td>
                 <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>logging-fstring-interpolation</td>
+                <td>13</td>
+            </tr>
+            
+            <tr>
+                <td>too-many-arguments</td>
+                <td>17</td>
+            </tr>
+            
+            <tr>
+                <td>redefined-outer-name</td>
+                <td>4</td>
+            </tr>
+            
+            <tr>
+                <td>too-many-public-methods</td>
+                <td>3</td>
+            </tr>
+            
+            <tr>
+                <td>redefined-builtin</td>
+                <td>30</td>
             </tr>
             
             <tr>
@@ -11967,8 +11975,18 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>redefined-builtin</td>
-                <td>30</td>
+                <td>wildcard-import</td>
+                <td>2</td>
+            </tr>
+            
+            <tr>
+                <td>missing-class-docstring</td>
+                <td>10</td>
+            </tr>
+            
+            <tr>
+                <td>unused-wildcard-import</td>
+                <td>1</td>
             </tr>
             
             <tr>
@@ -11992,28 +12010,43 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>wildcard-import</td>
-                <td>2</td>
-            </tr>
-            
-            <tr>
                 <td>broad-exception-caught</td>
                 <td>2</td>
             </tr>
             
             <tr>
-                <td>missing-class-docstring</td>
-                <td>10</td>
+                <td>missing-module-docstring</td>
+                <td>8</td>
             </tr>
             
             <tr>
-                <td>unused-wildcard-import</td>
+                <td>wrong-import-position</td>
+                <td>4</td>
+            </tr>
+            
+            <tr>
+                <td>reimported</td>
                 <td>1</td>
             </tr>
             
             <tr>
                 <td>line-too-long</td>
                 <td>38</td>
+            </tr>
+            
+            <tr>
+                <td>misplaced-bare-raise</td>
+                <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>redefined-argument-from-local</td>
+                <td>2</td>
+            </tr>
+            
+            <tr>
+                <td>consider-iterating-dictionary</td>
+                <td>2</td>
             </tr>
             
             <tr>
@@ -12042,38 +12075,8 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>misplaced-bare-raise</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>redefined-argument-from-local</td>
-                <td>2</td>
-            </tr>
-            
-            <tr>
-                <td>consider-iterating-dictionary</td>
-                <td>2</td>
-            </tr>
-            
-            <tr>
                 <td>too-many-instance-attributes</td>
                 <td>2</td>
-            </tr>
-            
-            <tr>
-                <td>using-constant-test</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>pointless-statement</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>cell-var-from-loop</td>
-                <td>3</td>
             </tr>
             
             <tr>
@@ -12082,8 +12085,13 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>pointless-exception-statement</td>
-                <td>1</td>
+                <td>unnecessary-lambda</td>
+                <td>3</td>
+            </tr>
+            
+            <tr>
+                <td>cell-var-from-loop</td>
+                <td>3</td>
             </tr>
             
             <tr>
@@ -12097,11 +12105,6 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>unnecessary-lambda</td>
-                <td>3</td>
-            </tr>
-            
-            <tr>
                 <td>use-a-generator</td>
                 <td>2</td>
             </tr>
@@ -12109,6 +12112,21 @@ from filip.semantics.vocabulary import (
             <tr>
                 <td>no-else-continue</td>
                 <td>3</td>
+            </tr>
+            
+            <tr>
+                <td>using-constant-test</td>
+                <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>pointless-statement</td>
+                <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>pointless-exception-statement</td>
+                <td>1</td>
             </tr>
             
             <tr>
@@ -12152,8 +12170,8 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip.semantics.semantics_manager</td>
-                <td>44</td>
+                <td>filip.semantics.vocabulary_configurator</td>
+                <td>33</td>
             </tr>
             
             <tr>
@@ -12162,8 +12180,38 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip.semantics.vocabulary_configurator</td>
-                <td>33</td>
+                <td>filip.semantics.semantics_manager</td>
+                <td>44</td>
+            </tr>
+            
+            <tr>
+                <td>filip.semantics.ontology_parser.rdfparser</td>
+                <td>35</td>
+            </tr>
+            
+            <tr>
+                <td>filip.semantics.ontology_parser.post_processer</td>
+                <td>7</td>
+            </tr>
+            
+            <tr>
+                <td>filip.semantics.ontology_parser.vocabulary_builder</td>
+                <td>17</td>
+            </tr>
+            
+            <tr>
+                <td>filip.semantics.vocabulary.combined_relations</td>
+                <td>12</td>
+            </tr>
+            
+            <tr>
+                <td>filip.semantics.vocabulary.entities</td>
+                <td>30</td>
+            </tr>
+            
+            <tr>
+                <td>filip.semantics.vocabulary.source</td>
+                <td>5</td>
             </tr>
             
             <tr>
@@ -12177,108 +12225,18 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip.semantics.vocabulary.entities</td>
-                <td>30</td>
-            </tr>
-            
-            <tr>
                 <td>filip.semantics.vocabulary.vocabulary</td>
                 <td>44</td>
             </tr>
             
             <tr>
-                <td>filip.semantics.vocabulary.source</td>
-                <td>5</td>
-            </tr>
-            
-            <tr>
-                <td>filip.semantics.vocabulary.combined_relations</td>
-                <td>12</td>
-            </tr>
-            
-            <tr>
-                <td>filip.semantics.ontology_parser.post_processer</td>
-                <td>7</td>
-            </tr>
-            
-            <tr>
-                <td>filip.semantics.ontology_parser.rdfparser</td>
-                <td>35</td>
-            </tr>
-            
-            <tr>
-                <td>filip.semantics.ontology_parser.vocabulary_builder</td>
-                <td>17</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.base</td>
-                <td>15</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.mqtt</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_v2.registrations</td>
-                <td>7</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_v2.subscriptions</td>
-                <td>20</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_v2.units</td>
-                <td>10</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_v2.base</td>
-                <td>23</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_v2.timeseries</td>
-                <td>6</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_v2.context</td>
-                <td>30</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_v2.iot</td>
-                <td>28</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_ld.subscriptions</td>
-                <td>16</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_ld.base</td>
-                <td>3</td>
-            </tr>
-            
-            <tr>
-                <td>filip.models.ngsi_ld.context</td>
-                <td>30</td>
-            </tr>
-            
-            <tr>
                 <td>filip.utils.cleanup</td>
                 <td>13</td>
+            </tr>
+            
+            <tr>
+                <td>filip.utils.validators</td>
+                <td>40</td>
             </tr>
             
             <tr>
@@ -12302,12 +12260,77 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip.utils.validators</td>
-                <td>40</td>
+                <td>filip.utils.filter</td>
+                <td>3</td>
             </tr>
             
             <tr>
-                <td>filip.utils.filter</td>
+                <td>filip.models</td>
+                <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.base</td>
+                <td>15</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.mqtt</td>
+                <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_v2.units</td>
+                <td>10</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_v2.base</td>
+                <td>23</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_v2.timeseries</td>
+                <td>6</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_v2.subscriptions</td>
+                <td>20</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_v2.registrations</td>
+                <td>7</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_v2.context</td>
+                <td>30</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_v2.iot</td>
+                <td>28</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_ld.base</td>
+                <td>3</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_ld.subscriptions</td>
+                <td>16</td>
+            </tr>
+            
+            <tr>
+                <td>filip.models.ngsi_ld.context</td>
+                <td>30</td>
+            </tr>
+            
+            <tr>
+                <td>filip.clients.exceptions</td>
                 <td>3</td>
             </tr>
             
@@ -12317,8 +12340,23 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip.clients.exceptions</td>
-                <td>3</td>
+                <td>filip.clients.ngsi_v2.quantumleap</td>
+                <td>27</td>
+            </tr>
+            
+            <tr>
+                <td>filip.clients.ngsi_v2.client</td>
+                <td>12</td>
+            </tr>
+            
+            <tr>
+                <td>filip.clients.ngsi_v2.iota</td>
+                <td>33</td>
+            </tr>
+            
+            <tr>
+                <td>filip.clients.ngsi_v2.cb</td>
+                <td>86</td>
             </tr>
             
             <tr>
@@ -12327,13 +12365,13 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip.clients.mqtt.encoder</td>
-                <td>1</td>
+                <td>filip.clients.mqtt.encoder.json</td>
+                <td>3</td>
             </tr>
             
             <tr>
-                <td>filip.clients.mqtt.encoder.json</td>
-                <td>3</td>
+                <td>filip.clients.mqtt.encoder</td>
+                <td>1</td>
             </tr>
             
             <tr>
@@ -12344,26 +12382,6 @@ from filip.semantics.vocabulary import (
             <tr>
                 <td>filip.clients.mqtt.encoder.ulralight</td>
                 <td>7</td>
-            </tr>
-            
-            <tr>
-                <td>filip.clients.ngsi_v2.iota</td>
-                <td>33</td>
-            </tr>
-            
-            <tr>
-                <td>filip.clients.ngsi_v2.client</td>
-                <td>12</td>
-            </tr>
-            
-            <tr>
-                <td>filip.clients.ngsi_v2.cb</td>
-                <td>86</td>
-            </tr>
-            
-            <tr>
-                <td>filip.clients.ngsi_v2.quantumleap</td>
-                <td>27</td>
             </tr>
             
             <tr>
@@ -12397,8 +12415,8 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip/semantics/semantics_manager.py</td>
-                <td>44</td>
+                <td>filip/semantics/vocabulary_configurator.py</td>
+                <td>33</td>
             </tr>
             
             <tr>
@@ -12407,8 +12425,38 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip/semantics/vocabulary_configurator.py</td>
-                <td>33</td>
+                <td>filip/semantics/semantics_manager.py</td>
+                <td>44</td>
+            </tr>
+            
+            <tr>
+                <td>filip/semantics/ontology_parser/rdfparser.py</td>
+                <td>35</td>
+            </tr>
+            
+            <tr>
+                <td>filip/semantics/ontology_parser/post_processer.py</td>
+                <td>7</td>
+            </tr>
+            
+            <tr>
+                <td>filip/semantics/ontology_parser/vocabulary_builder.py</td>
+                <td>17</td>
+            </tr>
+            
+            <tr>
+                <td>filip/semantics/vocabulary/combined_relations.py</td>
+                <td>12</td>
+            </tr>
+            
+            <tr>
+                <td>filip/semantics/vocabulary/entities.py</td>
+                <td>30</td>
+            </tr>
+            
+            <tr>
+                <td>filip/semantics/vocabulary/source.py</td>
+                <td>5</td>
             </tr>
             
             <tr>
@@ -12422,108 +12470,18 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip/semantics/vocabulary/entities.py</td>
-                <td>30</td>
-            </tr>
-            
-            <tr>
                 <td>filip/semantics/vocabulary/vocabulary.py</td>
                 <td>44</td>
             </tr>
             
             <tr>
-                <td>filip/semantics/vocabulary/source.py</td>
-                <td>5</td>
-            </tr>
-            
-            <tr>
-                <td>filip/semantics/vocabulary/combined_relations.py</td>
-                <td>12</td>
-            </tr>
-            
-            <tr>
-                <td>filip/semantics/ontology_parser/post_processer.py</td>
-                <td>7</td>
-            </tr>
-            
-            <tr>
-                <td>filip/semantics/ontology_parser/rdfparser.py</td>
-                <td>35</td>
-            </tr>
-            
-            <tr>
-                <td>filip/semantics/ontology_parser/vocabulary_builder.py</td>
-                <td>17</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/__init__.py</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/base.py</td>
-                <td>15</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/mqtt.py</td>
-                <td>1</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_v2/registrations.py</td>
-                <td>7</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_v2/subscriptions.py</td>
-                <td>20</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_v2/units.py</td>
-                <td>10</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_v2/base.py</td>
-                <td>23</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_v2/timeseries.py</td>
-                <td>6</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_v2/context.py</td>
-                <td>30</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_v2/iot.py</td>
-                <td>28</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_ld/subscriptions.py</td>
-                <td>16</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_ld/base.py</td>
-                <td>3</td>
-            </tr>
-            
-            <tr>
-                <td>filip/models/ngsi_ld/context.py</td>
-                <td>30</td>
-            </tr>
-            
-            <tr>
                 <td>filip/utils/cleanup.py</td>
                 <td>13</td>
+            </tr>
+            
+            <tr>
+                <td>filip/utils/validators.py</td>
+                <td>40</td>
             </tr>
             
             <tr>
@@ -12547,12 +12505,77 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip/utils/validators.py</td>
-                <td>40</td>
+                <td>filip/utils/filter.py</td>
+                <td>3</td>
             </tr>
             
             <tr>
-                <td>filip/utils/filter.py</td>
+                <td>filip/models/__init__.py</td>
+                <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/base.py</td>
+                <td>15</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/mqtt.py</td>
+                <td>1</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_v2/units.py</td>
+                <td>10</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_v2/base.py</td>
+                <td>23</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_v2/timeseries.py</td>
+                <td>6</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_v2/subscriptions.py</td>
+                <td>20</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_v2/registrations.py</td>
+                <td>7</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_v2/context.py</td>
+                <td>30</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_v2/iot.py</td>
+                <td>28</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_ld/base.py</td>
+                <td>3</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_ld/subscriptions.py</td>
+                <td>16</td>
+            </tr>
+            
+            <tr>
+                <td>filip/models/ngsi_ld/context.py</td>
+                <td>30</td>
+            </tr>
+            
+            <tr>
+                <td>filip/clients/exceptions.py</td>
                 <td>3</td>
             </tr>
             
@@ -12562,8 +12585,23 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip/clients/exceptions.py</td>
-                <td>3</td>
+                <td>filip/clients/ngsi_v2/quantumleap.py</td>
+                <td>27</td>
+            </tr>
+            
+            <tr>
+                <td>filip/clients/ngsi_v2/client.py</td>
+                <td>12</td>
+            </tr>
+            
+            <tr>
+                <td>filip/clients/ngsi_v2/iota.py</td>
+                <td>33</td>
+            </tr>
+            
+            <tr>
+                <td>filip/clients/ngsi_v2/cb.py</td>
+                <td>86</td>
             </tr>
             
             <tr>
@@ -12572,13 +12610,13 @@ from filip.semantics.vocabulary import (
             </tr>
             
             <tr>
-                <td>filip/clients/mqtt/encoder/__init__.py</td>
-                <td>1</td>
+                <td>filip/clients/mqtt/encoder/json.py</td>
+                <td>3</td>
             </tr>
             
             <tr>
-                <td>filip/clients/mqtt/encoder/json.py</td>
-                <td>3</td>
+                <td>filip/clients/mqtt/encoder/__init__.py</td>
+                <td>1</td>
             </tr>
             
             <tr>
@@ -12589,26 +12627,6 @@ from filip.semantics.vocabulary import (
             <tr>
                 <td>filip/clients/mqtt/encoder/ulralight.py</td>
                 <td>7</td>
-            </tr>
-            
-            <tr>
-                <td>filip/clients/ngsi_v2/iota.py</td>
-                <td>33</td>
-            </tr>
-            
-            <tr>
-                <td>filip/clients/ngsi_v2/client.py</td>
-                <td>12</td>
-            </tr>
-            
-            <tr>
-                <td>filip/clients/ngsi_v2/cb.py</td>
-                <td>86</td>
-            </tr>
-            
-            <tr>
-                <td>filip/clients/ngsi_v2/quantumleap.py</td>
-                <td>27</td>
             </tr>
             
             <tr>
