@@ -15,8 +15,6 @@
 
 import json
 import time
-from urllib.parse import urlparse
-import paho.mqtt.client as mqtt
 import matplotlib.pyplot as plt
 
 # Import from filip (FIWARE library)
@@ -31,15 +29,15 @@ from tutorials.n5geh_cluster.init_clients import (
     cb_client,
     ql_client,
     QL_URL_INTERNAL,
+    MQTT_BROKER_URL,
+    MQTT_USER,
+    MQTT_PW,
+    init_mqtt_client,
 )
 
 # ==========================================
 # 1. PARAMETERS
 # ==========================================
-MQTT_BROKER_URL = "mqtt://mqtt.n5geh.eonerc.rwth-aachen.de:8883"
-MQTT_USER = "ebcdev"
-MQTT_PW = "ebcdev"
-
 SERVICE = "ebcdev1"
 SERVICE_PATH = "/"
 
@@ -131,20 +129,9 @@ def run_simulation_and_publish(pause_time=0.1):
     topic_ts = f"/json/{APIKEY_TS}/device:002/attrs"
 
     # Setup MQTT Client
-    mqttc = mqtt.Client(
-        protocol=mqtt.MQTTv5, callback_api_version=mqtt.CallbackAPIVersion.VERSION2
+    mqttc = init_mqtt_client(
+        broker_url=MQTT_BROKER_URL, username=MQTT_USER, password=MQTT_PW
     )
-    mqttc.username_pw_set(username=MQTT_USER, password=MQTT_PW)
-    mqttc.tls_set()
-
-    url = urlparse(MQTT_BROKER_URL)
-    mqttc.connect(
-        host=url.hostname,
-        port=url.port,
-        keepalive=60,
-        clean_start=mqtt.MQTT_CLEAN_START_FIRST_ONLY,
-    )
-
     mqttc.loop_start()
 
     print("[Publisher] Starting to publish data...")
