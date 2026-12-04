@@ -33,16 +33,14 @@ from tutorials.n5geh_cluster.init_clients import (
     MQTT_USER,
     MQTT_PW,
     init_mqtt_client,
+    SERVICE,
 )
 
 # ==========================================
 # 1. PARAMETERS
 # ==========================================
-SERVICE = "ebcdev1"
-SERVICE_PATH = "/"
-
-APIKEY_WS = "ebc_dev_apikey1"
-APIKEY_TS = "ebc_dev_apikey2"
+APIKEY_WS = f"{SERVICE}_apikey1"
+APIKEY_TS = f"{SERVICE}_apikey2"
 
 # Simulation parameters
 TEMPERATURE_MAX = 10

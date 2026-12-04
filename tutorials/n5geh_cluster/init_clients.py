@@ -27,9 +27,6 @@ QL_URL_INTERNAL = "http://quantumleap-quantumleap.timeseries.svc.cluster.local:8
 # MQTT settings
 MQTT_BROKER_URL = "mqtt://mqtt.n5geh.eonerc.rwth-aachen.de:8883"
 MQTT_INTERNAL_URL = "mqtt://emqx-listeners.emqx.svc.cluster.local:1883"
-
-# FIWARE-Service
-SERVICE = "ebcdev1"
 # FIWARE-Servicepath
 SERVICE_PATH = "/"
 KEYCLOAK_HOST = "https://sso.eonerc.rwth-aachen.de"
@@ -47,10 +44,7 @@ if not CREDENTIAL_PATH.is_file():
 with open(CREDENTIAL_PATH, "r", encoding="utf-8") as f:
     # read credential
     creds = json.load(f)
-    service = creds["service"]
-    assert (
-        service == SERVICE
-    ), "Service in this script must be the same with the credential.json"
+    SERVICE = creds["service"]
 
 CLIENT_ID = f"{SERVICE}-admin"
 CLIENT_SECRET = creds.get("secret")
