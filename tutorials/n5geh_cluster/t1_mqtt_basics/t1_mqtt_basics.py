@@ -15,13 +15,16 @@
 
 import json
 import time
-from urllib.parse import urlparse
 import matplotlib.pyplot as plt
-import paho.mqtt.client as mqtt
 
 # Import simulation model
 from tutorials.ngsi_v2.simulation_model import SimulationModel
-from tutorials.n5geh_cluster.init_clients import MQTT_BROKER_URL, MQTT_USER, MQTT_PW
+from tutorials.n5geh_cluster.init_clients import (
+    MQTT_BROKER_URL,
+    MQTT_USER,
+    MQTT_PW,
+    init_mqtt_client,
+)
 
 # ==========================================
 # 1. PARAMETERS
@@ -66,33 +69,19 @@ def setup_mqtt_client(broker_url, username, password, topic, history_list):
     Creates the MQTT client, sets up credentials, assigns the callback,
     and connects to the broker.
     """
-    print("\n[Setup] 1. Initializing MQTT Client...")
-    mqttc = mqtt.Client(
-        protocol=mqtt.MQTTv5, callback_api_version=mqtt.CallbackAPIVersion.VERSION2
-    )
-
-    # Set credentials and enable secure connection (TLS)
-    mqttc.username_pw_set(username=username, password=password)
-    mqttc.tls_set()
-
-    # Pass our history list into the client so the callback can access it safely
-    mqttc.user_data_set(history_list)
-
-    # Assign the callback function defined above
-    mqttc.on_message = on_message
-
-    # Parse URL and connect
-    url = urlparse(broker_url)
-    print(f"[Setup] 2. Connecting to broker at {url.hostname}:{url.port}...")
-    mqttc.connect(
-        host=url.hostname,
-        port=url.port,
-        keepalive=60,
-        clean_start=mqtt.MQTT_CLEAN_START_FIRST_ONLY,
+    print(f"\n[Setup] 1. Initializing MQTT Client and connecting to {broker_url}...")
+    # Credentials, TLS, callback and connection are handled by init_mqtt_client.
+    # The history list is passed as userdata so the callback can access it safely.
+    mqttc = init_mqtt_client(
+        broker_url=broker_url,
+        username=username,
+        password=password,
+        userdata=history_list,
+        on_message=on_message,
     )
 
     # Subscribe to the topic to receive the messages we publish
-    print(f"[Setup] 3. Subscribing to topic: {topic}\n")
+    print(f"[Setup] 2. Subscribing to topic: {topic}\n")
     mqttc.subscribe(topic=topic)
 
     return mqttc

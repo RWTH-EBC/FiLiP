@@ -16,8 +16,6 @@
 
 import time
 import threading
-from urllib.parse import urlparse
-import paho.mqtt.client as mqtt
 import matplotlib.pyplot as plt
 import json
 
@@ -41,15 +39,17 @@ from tutorials.n5geh_cluster.init_clients import (
     ql_client,
     QL_URL_INTERNAL,
     MQTT_INTERNAL_URL,
+    MQTT_BROKER_URL,
+    MQTT_USER,
+    MQTT_PW,
+    init_mqtt_client,
 )
 from tutorials.ngsi_v2.simulation_model import SimulationModel
 
 # ==========================================
 # 1. PARAMETERS
 # ==========================================
-MQTT_BROKER_URL_EXPOSED = "mqtt://mqtt.n5geh.eonerc.rwth-aachen.de:8883"
-MQTT_USER = "ebcdev"
-MQTT_PW = "ebcdev"
+MQTT_BROKER_URL_EXPOSED = MQTT_BROKER_URL
 
 COMMAND_TOPIC = "/json/ebc_dev_apikey1/heater/command"
 
@@ -131,12 +131,6 @@ def setup_heater_actuator(broker_url, topic, username, password, sim_model):
     """
     print(f"\n[Actuator] Connecting physical heater to '{topic}'...")
 
-    mqttc = mqtt.Client(
-        protocol=mqtt.MQTTv5, callback_api_version=mqtt.CallbackAPIVersion.VERSION2
-    )
-    mqttc.username_pw_set(username=username, password=password)
-    mqttc.tls_set()
-
     # Define the callback for incoming MQTT commands
     def on_message(client, userdata, msg):
         payload = msg.payload.decode("utf-8").strip().lower()
@@ -153,13 +147,11 @@ def setup_heater_actuator(broker_url, topic, username, password, sim_model):
             f"[Actuator] Physical Heater received command -> Turned {state_str} ({payload})"
         )
 
-    mqttc.on_message = on_message
-
-    url = urlparse(broker_url)
-    mqttc.connect(
-        host=url.hostname,
-        port=url.port,
-        keepalive=60,
+    mqttc = init_mqtt_client(
+        broker_url=broker_url,
+        username=username,
+        password=password,
+        on_message=on_message,
     )
     mqttc.subscribe(topic)
     mqttc.loop_start()
@@ -224,18 +216,8 @@ def run_local_simulation(sim_model, broker_url, username, password, pause_time=1
     print("\n[Simulation] Starting simulation loop...")
 
     # Setup MQTT client for publishing sensor data to the IoT Agent
-    mqttc = mqtt.Client(
-        protocol=mqtt.MQTTv5, callback_api_version=mqtt.CallbackAPIVersion.VERSION2
-    )
-    mqttc.username_pw_set(username=username, password=password)
-    mqttc.tls_set()
-
-    url = urlparse(broker_url)
-    mqttc.connect(
-        host=url.hostname,
-        port=url.port,
-        keepalive=60,
-        clean_start=mqtt.MQTT_CLEAN_START_FIRST_ONLY,
+    mqttc = init_mqtt_client(
+        broker_url=broker_url, username=username, password=password
     )
     mqttc.loop_start()
 
