@@ -39,7 +39,7 @@ from filip.models.ngsi_v2.context import (
     ContextEntityValidationList,
     ContextEntityKeyValuesValidationList,
 )
-from filip.models.ngsi_v2.base import AttrsFormat
+from filip.models.ngsi_v2.base import AttrsFormat, Status
 from filip.models.ngsi_v2.subscriptions import Subscription, Message
 from filip.models.ngsi_v2.registrations import Registration
 from filip.clients.exceptions import BaseHttpClientException
@@ -1567,6 +1567,8 @@ class ContextBrokerClient(BaseHttpClient):
         url = urljoin(self.base_url, "v2/subscriptions")
         headers = self.headers.copy()
         headers.update({"Content-Type": "application/json"})
+        if subscription.status is Status.EXPIRED:
+            subscription.status = None
         try:
             res = self.post(
                 url=url,
@@ -1654,6 +1656,8 @@ class ContextBrokerClient(BaseHttpClient):
         )
         headers = self.headers.copy()
         headers.update({"Content-Type": "application/json"})
+        if subscription.status is Status.EXPIRED:
+            subscription.status = None
         try:
             res = self.patch(
                 url=url,

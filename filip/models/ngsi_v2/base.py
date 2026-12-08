@@ -90,8 +90,8 @@ class Status(str, Enum):
 
     ACTIVE = "active", "for active subscriptions"
     INACTIVE = "inactive", "for inactive subscriptions"
-    FAILED = "failed", "for failed subscription"
     EXPIRED = "expired", "for expired subscription"
+    ONESHOT = "oneshot", "for oneshot subscription"
 
 
 class Expression(BaseModel):
